@@ -1,0 +1,370 @@
+/* Projects — bento + GitHub */
+.projects-shell {
+  display: grid;
+  grid-template-columns: minmax(240px, 300px) 1fr;
+  gap: clamp(1.25rem, 3vw, 2rem);
+  align-items: start;
+}
+
+.github-profile-card {
+  position: sticky;
+  top: 72px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  min-height: 200px;
+}
+
+.github-profile-loading {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.github-skeleton {
+  display: block;
+  height: 72px;
+  border-radius: 12px;
+  background: linear-gradient(
+    90deg,
+    var(--bg-muted) 0%,
+    var(--bg-elevated) 45%,
+    var(--bg-muted) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.2s ease-in-out infinite;
+}
+
+.github-skeleton--wide {
+  height: 14px;
+  width: 85%;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.github-profile-inner {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.github-profile-inner a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.github-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 14px;
+  border: 2px solid var(--border);
+  object-fit: cover;
+}
+
+.github-login {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.github-bio {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.github-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1rem;
+  font-size: 0.8rem;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+}
+
+.github-meta span i {
+  margin-right: 0.35rem;
+  color: var(--accent-bright);
+}
+
+.github-open {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-top: 0.25rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: var(--bg-muted);
+  border: 1px solid var(--border);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.github-open:hover {
+  border-color: var(--accent-bright);
+  box-shadow: 0 4px 16px var(--glow);
+}
+
+.github-error {
+  padding: 1.25rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.github-error a {
+  color: var(--accent-bright);
+  font-weight: 600;
+}
+
+.projects-bento {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.bento-card {
+  position: relative;
+  padding: clamp(1.35rem, 3vw, 2rem);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.bento-card--spotlight {
+  background: linear-gradient(155deg, var(--bg-elevated) 0%, var(--bg-muted) 100%);
+}
+
+.bento-card-glow {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  top: -120px;
+  right: -80px;
+  background: radial-gradient(circle, var(--glow) 0%, transparent 70%);
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.bento-card-head {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 0.75rem;
+}
+
+.bento-card--spotlight h3 {
+  font-size: clamp(1.2rem, 2.5vw, 1.45rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.bento-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  padding: 0.25rem 0.55rem;
+  border-radius: 6px;
+  background: var(--bg-muted);
+  border: 1px solid var(--border);
+  color: var(--accent-bright);
+  margin-bottom: 0.5rem;
+}
+
+.bento-card--spotlight p {
+  position: relative;
+  z-index: 1;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  max-width: 42rem;
+  margin-bottom: 1.25rem;
+}
+
+.bento-actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.bento-repos-header {
+  padding-left: 0.15rem;
+}
+
+.bento-repos-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.bento-repos-sub {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-top: 0.35rem;
+}
+
+.bento-repo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.bento-repo-grid--pinned {
+  margin-bottom: 0.25rem;
+}
+
+@media (min-width: 1000px) {
+  .bento-repo-grid--pinned {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .bento-repo-grid:not(.bento-repo-grid--pinned) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.repo-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 1.1rem;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  text-decoration: none;
+  color: inherit;
+  position: relative;
+  transition:
+    transform 0.28s var(--section-enter),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.repo-card--pinned {
+  border-color: rgba(59, 130, 246, 0.28);
+  background: linear-gradient(165deg, var(--bg-elevated) 0%, var(--bg-muted) 100%);
+}
+
+.repo-card-badge {
+  align-self: flex-start;
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.2rem 0.45rem;
+  border-radius: 6px;
+  background: var(--bg-muted);
+  border: 1px solid var(--border);
+  color: var(--accent-bright);
+  margin-bottom: 0.5rem;
+}
+
+.repo-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255, 122, 26, 0.45);
+  box-shadow: var(--shadow), 0 16px 40px var(--glow);
+}
+
+.repo-card-name {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.45rem;
+  word-break: break-word;
+}
+
+.repo-card-desc {
+  flex: 1;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+}
+
+.repo-lang-row {
+  font-size: 0.7rem;
+  line-height: 1.45;
+  margin-bottom: 0.65rem;
+  color: var(--text-muted);
+}
+
+.repo-lang-key {
+  opacity: 0.85;
+  margin-right: 0.35rem;
+}
+
+.repo-lang-val {
+  word-break: break-word;
+}
+
+.repo-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  font-size: 0.72rem;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+}
+
+.repos-status {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.repos-error {
+  grid-column: 1 / -1;
+  padding: 1.5rem;
+  border-radius: 14px;
+  border: 1px dashed var(--border);
+  background: var(--bg-muted);
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.repos-error a {
+  color: var(--accent-bright);
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .projects-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .github-profile-card {
+    position: static;
+  }
+
+  .bento-repo-grid {
+    grid-template-columns: 1fr;
+  }
+}
+

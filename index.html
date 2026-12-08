@@ -1,19 +1,27 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="format-detection" content="telephone=yes">
-    <meta name="theme-color" content="#0a0f1a">
+    <meta name="theme-color" content="#090b10">
     <title>Le Minh Nhat — Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/skills-dossier.css">
+    <link rel="stylesheet" href="assets/css/projects.css">
 </head>
 <body>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    <div class="ambient-orbs" aria-hidden="true">
+        <span class="orb orb--blue"></span>
+        <span class="orb orb--orange"></span>
+    </div>
     <canvas id="cursorTrail" aria-hidden="true"></canvas>
 
     <header class="site-header" id="siteHeader">
@@ -27,6 +35,7 @@
                 <li><a href="#about" data-i18n="nav.about">Giới thiệu</a></li>
                 <li><a href="#skills" data-i18n="nav.skills">Kỹ năng</a></li>
                 <li><a href="#projects" data-i18n="nav.projects">Dự án</a></li>
+                <li><a href="#certificates" data-i18n="nav.certificates">Chứng chỉ</a></li>
                 <li><a href="#contact" data-i18n="nav.contact">Liên hệ</a></li>
             </ul>
         </nav>
@@ -48,10 +57,6 @@
                     </button>
                 </div>
             </div>
-            <button type="button" class="theme-toggle" id="themeToggle" data-i18n-aria="theme.toggle" title="">
-                <i class="ph ph-sun theme-icon-light" aria-hidden="true"></i>
-                <i class="ph ph-moon theme-icon-dark" aria-hidden="true"></i>
-            </button>
         </div>
         </div>
     </header>
@@ -60,9 +65,89 @@
         <section id="hero" class="hero">
             <div class="hero-grid">
                 <div class="hero-visual">
-                    <div class="hero-photo">
-                        <img src="assets/images/avatar.jpg" alt="Le Minh Nhat" width="360" height="360" loading="eager">
-                        <div class="hero-photo-fallback" aria-hidden="true"><span>LN</span></div>
+                    <div class="idc-wrap" id="idcWrap">
+                        <!-- Long vertical lanyard + card swing assembly -->
+                        <div class="idc-swing" id="idcSwing">
+                            <div class="idc-lanyard" aria-hidden="true">
+                                <div class="idc-strap-long">
+                                    <span class="mono">LE MINH NHAT · FULLSTACK · DA NANG ·</span>
+                                </div>
+                                <div class="idc-clasp">
+                                    <span class="idc-clasp-ring"></span>
+                                    <span class="idc-clasp-body"></span>
+                                    <span class="idc-clasp-jaw"></span>
+                                </div>
+                            </div>
+
+                            <button type="button" class="idc-card-btn" id="idCardBtn" aria-pressed="false" data-i18n-aria="hero.id_aria">
+                                <span class="idc-tilt" id="idcTilt">
+                                    <span class="idc-flip">
+                                        <!-- FRONT -->
+                                        <span class="idc-face idc-front">
+                                            <span class="idc-glare" aria-hidden="true"></span>
+                                            <span class="idc-paper">
+                                                <span class="idc-head">
+                                                    <span class="idc-head-title">DEVELOPER<br>ID CARD</span>
+                                                    <span class="idc-head-num mono">Nº 2026</span>
+                                                </span>
+                                                <span class="idc-sub mono">MINH NHAT STUDIO · DA NANG · VN</span>
+                                                <span class="idc-body">
+                                                    <span class="idc-fields">
+                                                        <span class="idc-field">
+                                                            <span class="idc-k mono">NAME</span>
+                                                            <span class="idc-v idc-v--hand">Le Minh Nhat</span>
+                                                        </span>
+                                                        <span class="idc-field">
+                                                            <span class="idc-k mono">ROLE</span>
+                                                            <span class="idc-v idc-v--hand">Fullstack Intern</span>
+                                                        </span>
+                                                        <span class="idc-field">
+                                                            <span class="idc-k mono">BASED</span>
+                                                            <span class="idc-v idc-v--hand">Da Nang</span>
+                                                        </span>
+                                                        <span class="idc-field">
+                                                            <span class="idc-k mono">STACK</span>
+                                                            <span class="idc-v idc-v--hand">Next.js · FastAPI</span>
+                                                        </span>
+                                                    </span>
+                                                    <span class="idc-photo hero-photo">
+                                                        <img src="assets/images/avatar.jpg" alt="Le Minh Nhat" width="360" height="360" loading="eager">
+                                                        <span class="hero-photo-fallback" aria-hidden="true"><span>LN</span></span>
+                                                    </span>
+                                                </span>
+                                                <span class="idc-foot">
+                                                    <span class="idc-sig-wrap">
+                                                        <span class="idc-sig">Minh Nhat</span>
+                                                        <span class="idc-sig-line mono">SIGNATURE</span>
+                                                    </span>
+                                                    <span class="idc-seal mono" aria-hidden="true">LN<br>26</span>
+                                                </span>
+                                            </span>
+                                        </span>
+
+                                        <!-- BACK -->
+                                        <span class="idc-face idc-back">
+                                            <span class="idc-glare" aria-hidden="true"></span>
+                                            <span class="idc-paper idc-paper--back">
+                                                <span class="idc-back-title mono">IF FOUND, SAY HI.</span>
+                                                <span class="idc-back-list mono">
+                                                    <span><i class="ph ph-github-logo"></i> github.com/nhatle26</span>
+                                                    <span><i class="ph ph-envelope-simple"></i> nhat.le27@student.pnv</span>
+                                                    <span><i class="ph ph-phone"></i> (+84) 383-146-425</span>
+                                                </span>
+                                                <span class="idc-back-stamp mono">OPEN TO INTERN</span>
+                                            </span>
+                                        </span>
+                                    </span>
+                                </span>
+                            </button>
+                        </div>
+
+                        <span class="idc-stamp mono" aria-hidden="true">NEXT.JS<br>FASTAPI<br>LARAVEL<br>DOCKER</span>
+                        <svg class="idc-doodle" viewBox="0 0 110 90" fill="none" aria-hidden="true">
+                            <path d="M14 82 C 18 40, 66 26, 62 56 C 58 76, 30 68, 42 42 C 52 20, 84 14, 102 22" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                        </svg>
+                        <p class="idc-hint mono"><i class="ph ph-hand-grabbing"></i> <span data-i18n="hero.id_hint">Drag to swing · Click to flip</span></p>
                     </div>
                     <div class="hero-badges">
                         <span class="mono-pill"><i class="ph ph-code"></i> <span data-i18n="badge.front">Frontend &amp; Backend</span></span>
@@ -82,6 +167,30 @@
                     </div>
                 </div>
             </div>
+
+            <div class="hero-stats" aria-label="Quick highlights">
+                <div class="stat-card spotlight-card">
+                    <span class="stat-num mono" data-count="16" data-suffix="+">16+</span>
+                    <span class="stat-label" data-i18n="stats.tech">Tech Stack</span>
+                </div>
+                <div class="stat-card spotlight-card">
+                    <span class="stat-num mono" data-count="6" data-suffix="+">6+</span>
+                    <span class="stat-label" data-i18n="stats.projects">GitHub Projects</span>
+                </div>
+                <div class="stat-card spotlight-card">
+                    <span class="stat-num mono" data-count="2" data-suffix="">2</span>
+                    <span class="stat-label" data-i18n="stats.certs">Google AI Certs</span>
+                </div>
+                <div class="stat-card spotlight-card">
+                    <span class="stat-num mono">Fullstack</span>
+                    <span class="stat-label" data-i18n="stats.role">Intern Ready</span>
+                </div>
+            </div>
+
+            <a href="#about" class="scroll-cue" aria-label="Scroll to About">
+                <span class="scroll-cue-mouse"><span class="scroll-cue-wheel"></span></span>
+                <span class="scroll-cue-text mono" data-i18n="hero.scroll">Scroll</span>
+            </a>
         </section>
 
         <section id="about" class="about section-block section-reveal">
@@ -91,12 +200,6 @@
                 <p class="section-lead" data-i18n="about.lead">Nền tảng kỹ thuật và định hướng nghề nghiệp</p>
             </div>
             <div class="about-grid">
-                <div class="about-media">
-                    <div class="about-frame">
-                        <img src="assets/images/about.png" alt="" width="520" height="360" loading="lazy">
-                        <div class="about-frame-fallback" aria-hidden="true"></div>
-                    </div>
-                </div>
                 <div class="about-text">
                     <p data-i18n="about.p1">Tôi theo đuổi phát triển web…</p>
                     <ul class="about-highlights">
@@ -110,7 +213,7 @@
                             <div class="info-icon"><i class="ph ph-map-pin"></i></div>
                             <div class="info-content">
                                 <span class="info-label" data-i18n="info.location">Location</span>
-                                <span class="info-value">Da Nang, Vietnam</span>
+                                <span class="info-value">Son Tra, Da Nang</span>
                             </div>
                         </div>
                         <div class="info-item">
@@ -149,6 +252,39 @@
                             </div>
                         </div>
                     </div>
+
+                    <div class="journey-block">
+                        <h3 class="journey-heading mono"><i class="ph ph-path"></i> <span data-i18n="journey.title">Experience &amp; Education</span></h3>
+                        <div class="journey-timeline">
+                            <article class="timeline-item spotlight-card">
+                                <span class="timeline-dot" aria-hidden="true"></span>
+                                <div class="timeline-top">
+                                    <span class="timeline-date mono">Jun 2026 – Aug 2026</span>
+                                    <span class="timeline-badge mono" data-i18n="journey.exp.badge">Experience</span>
+                                </div>
+                                <h4 data-i18n="journey.exp.title">Fullstack Developer Intern — GetCloudGate (Security Zone)</h4>
+                                <p data-i18n="journey.exp.desc">Built Project &amp; KPI Management System using Next.js, React, TypeScript, FastAPI, PostgreSQL, and Docker Compose.</p>
+                            </article>
+                            <article class="timeline-item spotlight-card">
+                                <span class="timeline-dot timeline-dot--blue" aria-hidden="true"></span>
+                                <div class="timeline-top">
+                                    <span class="timeline-date mono">In progress</span>
+                                    <span class="timeline-badge timeline-badge--blue mono" data-i18n="journey.edu.badge">Education</span>
+                                </div>
+                                <h4 data-i18n="journey.vti.title">Java Web Full-stack Developer Program — VTI Academy</h4>
+                                <p data-i18n="journey.vti.desc">Java Core, Spring Boot, REST APIs, MySQL, ReactJS, Git, and Agile/Scrum with AI-assisted workflows.</p>
+                            </article>
+                            <article class="timeline-item spotlight-card">
+                                <span class="timeline-dot timeline-dot--blue" aria-hidden="true"></span>
+                                <div class="timeline-top">
+                                    <span class="timeline-date mono">Sep 2024 – Oct 2027</span>
+                                    <span class="timeline-badge timeline-badge--blue mono" data-i18n="journey.edu.badge">Education</span>
+                                </div>
+                                <h4 data-i18n="journey.pnv.title">Diploma in Software Engineering — Passerelles Numériques Vietnam</h4>
+                                <p data-i18n="journey.pnv.desc">Da Nang College — Full-time software engineering training, teamwork, and real-world web projects.</p>
+                            </article>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -157,91 +293,143 @@
             <div class="section-head">
                 <span class="section-tag mono" data-i18n="skills.tag">02</span>
                 <h2 data-i18n="skills.title">Kỹ năng</h2>
+                <p class="section-lead" data-i18n="skills.lead">Chuyển tab để xem kỹ năng kỹ thuật và kỹ năng mềm.</p>
             </div>
 
-            <div class="skills-toolbar">
-                <p class="skills-toolbar-lead" data-i18n="skills.lead">Chuyển tab để xem kỹ năng kỹ thuật và kỹ năng mềm.</p>
-                <div class="skill-toggle" id="skillToggle" role="tablist" data-i18n-aria="skills.aria" data-active="technical">
-                    <span class="skill-toggle-indicator" aria-hidden="true"></span>
-                    <button type="button" class="skill-toggle-btn is-active" role="tab" id="tab-technical" aria-selected="true" aria-controls="panel-technical" data-panel="technical" data-i18n="skills.tab.tech">Kỹ thuật</button>
-                    <button type="button" class="skill-toggle-btn" role="tab" id="tab-soft" aria-selected="false" aria-controls="panel-soft" data-panel="soft" data-i18n="skills.tab.soft">Kỹ năng mềm</button>
-                </div>
-            </div>
+            <div class="skills-dossier">
+                <div class="dossier-spread">
+                    <div class="dossier-left">
+                        <div class="dossier-pola-stage">
+                            <figure class="dossier-polaroid">
+                                <svg class="pola-clip-svg" viewBox="0 0 32 68" fill="none" aria-hidden="true">
+                                    <path d="M10 42 V16 C10 8 22 8 22 16 V52 C22 61 7 61 7 52 V22 C7 16 17 16 17 22 V45" stroke="#cbd5e1" stroke-width="2.6" stroke-linecap="round"/>
+                                </svg>
+                                <div class="pola-img-wrap">
+                                    <img src="assets/images/avatar.jpg" alt="Le Minh Nhat" width="360" height="420" loading="lazy">
+                                </div>
+                                <figcaption class="pola-caption" data-i18n="skills.pola_caption">Da Nang, Vietnam · 2026</figcaption>
+                            </figure>
+                            <div class="pola-note" aria-hidden="true">
+                                <span data-i18n="skills.pola_note">← that's me<br>building web apps</span>
+                                <svg class="pola-squiggle" viewBox="0 0 80 28" fill="none">
+                                    <path d="M4 20 C 22 4, 44 26, 74 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
 
-            <div id="panel-technical" class="skills-panel" role="tabpanel" aria-labelledby="tab-technical">
-                <div class="skill-grid skill-grid--tech">
-                    <div class="skill-tile">
-                        <i class="devicon-html5-plain colored"></i>
-                        <span class="skill-tile-name">HTML5</span>
-                    </div>
-                    <div class="skill-tile">
-                        <i class="devicon-css3-plain colored"></i>
-                        <span class="skill-tile-name">CSS3</span>
-                    </div>
-                    <div class="skill-tile">
-                        <i class="devicon-javascript-plain colored"></i>
-                        <span class="skill-tile-name">JavaScript</span>
-                    </div>
-                    <div class="skill-tile">
-                        <i class="devicon-laravel-original colored"></i>
-                        <span class="skill-tile-name">Laravel</span>
-                    </div>
-                    <div class="skill-tile">
-                        <i class="devicon-php-plain colored"></i>
-                        <span class="skill-tile-name">PHP</span>
-                    </div>
-                    <div class="skill-tile">
-                        <i class="devicon-mysql-plain colored"></i>
-                        <span class="skill-tile-name">MySQL</span>
-                    </div>
-                    <div class="skill-tile">
-                        <i class="devicon-python-plain colored"></i>
-                        <span class="skill-tile-name">Python</span>
-                    </div>
-                    <div class="skill-tile">
-                        <i class="devicon-git-plain colored"></i>
-                        <span class="skill-tile-name">Git</span>
-                    </div>
-                    <div class="skill-tile">
-                        <i class="devicon-java-plain colored"></i>
-                        <span class="skill-tile-name">Java</span>
-                    </div>
-                </div>
-            </div>
+                    <div class="dossier-folder">
+                    <div class="dossier-tab-top mono">DOSSIER Nº 002</div>
 
-            <div id="panel-soft" class="skills-panel" role="tabpanel" aria-labelledby="tab-soft" hidden>
-                <div class="skill-grid skill-grid--soft">
-                    <div class="skill-tile skill-tile--soft">
-                        <span class="skill-tile-icon" aria-hidden="true"><i class="ph ph-chat-centered-text"></i></span>
-                        <span class="skill-tile-name" data-i18n="soft.comm">Giao tiếp</span>
+                    <div class="dossier-tabs" id="skillToggle" role="tablist" data-i18n-aria="skills.aria" data-active="technical">
+                        <button type="button" class="dossier-tab skill-toggle-btn is-active" role="tab" id="tab-technical" aria-selected="true" aria-controls="panel-technical" data-panel="technical">
+                            <span data-i18n="skills.tab.tech">Kỹ thuật</span> <span aria-hidden="true">✳</span>
+                        </button>
+                        <button type="button" class="dossier-tab skill-toggle-btn" role="tab" id="tab-soft" aria-selected="false" aria-controls="panel-soft" data-panel="soft">
+                            <span data-i18n="skills.tab.soft">Kỹ năng mềm</span> <span aria-hidden="true">✳</span>
+                        </button>
                     </div>
-                    <div class="skill-tile skill-tile--soft">
-                        <span class="skill-tile-icon" aria-hidden="true"><i class="ph ph-users"></i></span>
-                        <span class="skill-tile-name" data-i18n="soft.team">Làm nhóm</span>
+
+                    <div class="dossier-sheet">
+                        <div class="sheet-head mono">
+                            <span>SHEET 02 — SKILLS</span>
+                            <span class="sheet-checked">CHECKED <i class="ph ph-check"></i></span>
+                        </div>
+                        <h3 class="sheet-title" data-i18n="skills.sheet_title">Công nghệ &amp; Kỹ năng cốt lõi</h3>
+
+                        <div id="panel-technical" class="skills-panel" role="tabpanel" aria-labelledby="tab-technical">
+                            <div class="skill-marquee" aria-label="Technical skills marquee">
+                                <!-- Row 1 -->
+                                <div class="skill-marquee-row">
+                                    <div class="skill-marquee-track">
+                                        <div class="skill-marquee-group">
+                                            <div class="skill-tile"><i class="devicon-nextjs-plain"></i><span class="skill-tile-name">Next.js</span></div>
+                                            <div class="skill-tile"><i class="devicon-react-original colored"></i><span class="skill-tile-name">React</span></div>
+                                            <div class="skill-tile"><i class="devicon-typescript-plain colored"></i><span class="skill-tile-name">TypeScript</span></div>
+                                            <div class="skill-tile"><i class="devicon-javascript-plain colored"></i><span class="skill-tile-name">JavaScript</span></div>
+                                            <div class="skill-tile"><i class="devicon-html5-plain colored"></i><span class="skill-tile-name">HTML5</span></div>
+                                            <div class="skill-tile"><i class="devicon-css3-plain colored"></i><span class="skill-tile-name">CSS3</span></div>
+                                            <div class="skill-tile"><i class="devicon-python-plain colored"></i><span class="skill-tile-name">Python (FastAPI)</span></div>
+                                            <div class="skill-tile"><i class="devicon-nodejs-plain colored"></i><span class="skill-tile-name">Node.js</span></div>
+                                        </div>
+                                        <div class="skill-marquee-group" aria-hidden="true">
+                                            <div class="skill-tile"><i class="devicon-nextjs-plain"></i><span class="skill-tile-name">Next.js</span></div>
+                                            <div class="skill-tile"><i class="devicon-react-original colored"></i><span class="skill-tile-name">React</span></div>
+                                            <div class="skill-tile"><i class="devicon-typescript-plain colored"></i><span class="skill-tile-name">TypeScript</span></div>
+                                            <div class="skill-tile"><i class="devicon-javascript-plain colored"></i><span class="skill-tile-name">JavaScript</span></div>
+                                            <div class="skill-tile"><i class="devicon-html5-plain colored"></i><span class="skill-tile-name">HTML5</span></div>
+                                            <div class="skill-tile"><i class="devicon-css3-plain colored"></i><span class="skill-tile-name">CSS3</span></div>
+                                            <div class="skill-tile"><i class="devicon-python-plain colored"></i><span class="skill-tile-name">Python (FastAPI)</span></div>
+                                            <div class="skill-tile"><i class="devicon-nodejs-plain colored"></i><span class="skill-tile-name">Node.js</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Row 2 -->
+                                <div class="skill-marquee-row">
+                                    <div class="skill-marquee-track skill-marquee-track--slow">
+                                        <div class="skill-marquee-group">
+                                            <div class="skill-tile"><i class="devicon-laravel-original colored"></i><span class="skill-tile-name">Laravel</span></div>
+                                            <div class="skill-tile"><i class="devicon-php-plain colored"></i><span class="skill-tile-name">PHP</span></div>
+                                            <div class="skill-tile"><i class="devicon-java-plain colored"></i><span class="skill-tile-name">Java</span></div>
+                                            <div class="skill-tile"><i class="devicon-postgresql-plain colored"></i><span class="skill-tile-name">PostgreSQL</span></div>
+                                            <div class="skill-tile"><i class="devicon-mysql-plain colored"></i><span class="skill-tile-name">MySQL</span></div>
+                                            <div class="skill-tile"><i class="devicon-docker-plain colored"></i><span class="skill-tile-name">Docker Compose</span></div>
+                                            <div class="skill-tile"><i class="devicon-git-plain colored"></i><span class="skill-tile-name">Git</span></div>
+                                            <div class="skill-tile"><i class="devicon-jira-plain colored"></i><span class="skill-tile-name">Jira</span></div>
+                                        </div>
+                                        <div class="skill-marquee-group" aria-hidden="true">
+                                            <div class="skill-tile"><i class="devicon-laravel-original colored"></i><span class="skill-tile-name">Laravel</span></div>
+                                            <div class="skill-tile"><i class="devicon-php-plain colored"></i><span class="skill-tile-name">PHP</span></div>
+                                            <div class="skill-tile"><i class="devicon-java-plain colored"></i><span class="skill-tile-name">Java</span></div>
+                                            <div class="skill-tile"><i class="devicon-postgresql-plain colored"></i><span class="skill-tile-name">PostgreSQL</span></div>
+                                            <div class="skill-tile"><i class="devicon-mysql-plain colored"></i><span class="skill-tile-name">MySQL</span></div>
+                                            <div class="skill-tile"><i class="devicon-docker-plain colored"></i><span class="skill-tile-name">Docker Compose</span></div>
+                                            <div class="skill-tile"><i class="devicon-git-plain colored"></i><span class="skill-tile-name">Git</span></div>
+                                            <div class="skill-tile"><i class="devicon-jira-plain colored"></i><span class="skill-tile-name">Jira</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="panel-soft" class="skills-panel" role="tabpanel" aria-labelledby="tab-soft" hidden>
+                            <div class="skill-marquee" aria-label="Soft skills marquee">
+                                <div class="skill-marquee-row">
+                                    <div class="skill-marquee-track">
+                                        <div class="skill-marquee-group">
+                                            <div class="skill-tile skill-tile--soft"><span class="skill-tile-icon" aria-hidden="true"><i class="ph ph-chat-centered-text"></i></span><span class="skill-tile-name" data-i18n="soft.comm">Giao tiếp</span></div>
+                                            <div class="skill-tile skill-tile--soft"><span class="skill-tile-icon" aria-hidden="true"><i class="ph ph-users"></i></span><span class="skill-tile-name" data-i18n="soft.team">Làm nhóm</span></div>
+                                            <div class="skill-tile skill-tile--soft"><span class="skill-tile-icon" aria-hidden="true"><i class="ph ph-puzzle-piece"></i></span><span class="skill-tile-name" data-i18n="soft.problem">Giải quyết vấn đề</span></div>
+                                            <div class="skill-tile skill-tile--soft"><span class="skill-tile-icon" aria-hidden="true"><i class="ph ph-clock"></i></span><span class="skill-tile-name" data-i18n="soft.time">Quản lý thời gian</span></div>
+                                            <div class="skill-tile skill-tile--soft"><span class="skill-tile-icon" aria-hidden="true"><i class="ph ph-arrows-clockwise"></i></span><span class="skill-tile-name" data-i18n="soft.adapt">Thích nghi</span></div>
+                                            <div class="skill-tile skill-tile--soft"><span class="skill-tile-icon" aria-hidden="true"><i class="ph ph-brain"></i></span><span class="skill-tile-name" data-i18n="soft.critical">Tư duy phản biện</span></div>
+                                            <div class="skill-tile skill-tile--soft"><span class="skill-tile-icon" aria-hidden="true"><i class="ph ph-lightbulb"></i></span><span class="skill-tile-name" data-i18n="soft.creative">Sáng tạo</span></div>
+                                            <div class="skill-tile skill-tile--soft"><span class="skill-tile-icon" aria-hidden="true"><i class="ph ph-flag"></i></span><span class="skill-tile-name" data-i18n="soft.lead">Lãnh đạo</span></div>
+                                        </div>
+                                        <div class="skill-marquee-group" aria-hidden="true">
+                                            <div class="skill-tile skill-tile--soft"><span class="skill-tile-icon"><i class="ph ph-chat-centered-text"></i></span><span class="skill-tile-name" data-i18n="soft.comm">Giao tiếp</span></div>
+                                            <div class="skill-tile skill-tile--soft"><span class="skill-tile-icon"><i class="ph ph-users"></i></span><span class="skill-tile-name" data-i18n="soft.team">Làm nhóm</span></div>
+                                            <div class="skill-tile skill-tile--soft"><span class="skill-tile-icon"><i class="ph ph-puzzle-piece"></i></span><span class="skill-tile-name" data-i18n="soft.problem">Giải quyết vấn đề</span></div>
+                                            <div class="skill-tile skill-tile--soft"><span class="skill-tile-icon"><i class="ph ph-clock"></i></span><span class="skill-tile-name" data-i18n="soft.time">Quản lý thời gian</span></div>
+                                            <div class="skill-tile skill-tile--soft"><span class="skill-tile-icon"><i class="ph ph-arrows-clockwise"></i></span><span class="skill-tile-name" data-i18n="soft.adapt">Thích nghi</span></div>
+                                            <div class="skill-tile skill-tile--soft"><span class="skill-tile-icon"><i class="ph ph-brain"></i></span><span class="skill-tile-name" data-i18n="soft.critical">Tư duy phản biện</span></div>
+                                            <div class="skill-tile skill-tile--soft"><span class="skill-tile-icon"><i class="ph ph-lightbulb"></i></span><span class="skill-tile-name" data-i18n="soft.creative">Sáng tạo</span></div>
+                                            <div class="skill-tile skill-tile--soft"><span class="skill-tile-icon"><i class="ph ph-flag"></i></span><span class="skill-tile-name" data-i18n="soft.lead">Lãnh đạo</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="sheet-tools mono">Next.js · React · TypeScript · FastAPI · Laravel · PostgreSQL · MySQL · Docker · Git</p>
                     </div>
-                    <div class="skill-tile skill-tile--soft">
-                        <span class="skill-tile-icon" aria-hidden="true"><i class="ph ph-puzzle-piece"></i></span>
-                        <span class="skill-tile-name" data-i18n="soft.problem">Giải quyết vấn đề</span>
+
+                    <div class="dossier-tags mono" aria-hidden="true">
+                        <span class="d-tag d-tag--light">Frontend</span>
+                        <span class="d-tag d-tag--orange">Backend</span>
+                        <span class="d-tag d-tag--blue">Database</span>
+                        <span class="d-tag d-tag--light">DevOps</span>
                     </div>
-                    <div class="skill-tile skill-tile--soft">
-                        <span class="skill-tile-icon" aria-hidden="true"><i class="ph ph-clock"></i></span>
-                        <span class="skill-tile-name" data-i18n="soft.time">Quản lý thời gian</span>
-                    </div>
-                    <div class="skill-tile skill-tile--soft">
-                        <span class="skill-tile-icon" aria-hidden="true"><i class="ph ph-arrows-clockwise"></i></span>
-                        <span class="skill-tile-name" data-i18n="soft.adapt">Thích nghi</span>
-                    </div>
-                    <div class="skill-tile skill-tile--soft">
-                        <span class="skill-tile-icon" aria-hidden="true"><i class="ph ph-brain"></i></span>
-                        <span class="skill-tile-name" data-i18n="soft.critical">Tư duy phản biện</span>
-                    </div>
-                    <div class="skill-tile skill-tile--soft">
-                        <span class="skill-tile-icon" aria-hidden="true"><i class="ph ph-lightbulb"></i></span>
-                        <span class="skill-tile-name" data-i18n="soft.creative">Sáng tạo</span>
-                    </div>
-                    <div class="skill-tile skill-tile--soft">
-                        <span class="skill-tile-icon" aria-hidden="true"><i class="ph ph-flag"></i></span>
-                        <span class="skill-tile-name" data-i18n="soft.lead">Lãnh đạo</span>
                     </div>
                 </div>
             </div>
@@ -271,6 +459,13 @@
                             <h3 data-i18n="projects.featured.title">Portfolio — trang này</h3>
                         </div>
                         <p data-i18n="projects.featured.desc">A one-page portfolio: responsive…</p>
+                        <div class="spotlight-pills mono" aria-label="Featured stack">
+                            <span>Next.js</span>
+                            <span>FastAPI</span>
+                            <span>Laravel</span>
+                            <span>PostgreSQL</span>
+                            <span>Docker</span>
+                        </div>
                         <div class="bento-actions">
                             <a href="https://github.com/nhatle26" class="btn btn-primary magnetic" target="_blank" rel="noopener noreferrer"><i class="ph ph-github-logo"></i> <span data-i18n="projects.featured.gh">GitHub của tôi</span></a>
                             <a href="#contact" class="btn btn-ghost magnetic" data-i18n="projects.featured.contact">Liên hệ</a>
@@ -298,9 +493,37 @@
             </div>
         </section>
 
+        <section id="certificates" class="certificates section-block section-reveal">
+            <div class="section-head">
+                <span class="section-tag mono" data-i18n="certs.tag">04</span>
+                <h2 data-i18n="certs.title">Chứng chỉ</h2>
+                <p class="section-lead" data-i18n="certs.lead">Các chứng chỉ chuyên môn và chương trình đào tạo đã hoàn thành.</p>
+            </div>
+            <div class="certificates-grid">
+                <article class="cert-card">
+                    <div class="cert-card-head">
+                        <span class="cert-icon" aria-hidden="true"><i class="ph ph-certificate"></i></span>
+                        <span class="cert-badge mono" data-i18n="certs.badge">Certified</span>
+                    </div>
+                    <h3 class="cert-title" data-i18n="certs.c1.title">Google AI Professional Certificate</h3>
+                    <p class="cert-issuer mono" data-i18n="certs.c1.issuer">Google · Coursera</p>
+                    <p class="cert-desc" data-i18n="certs.c1.desc">Professional certification covering practical AI workflows, developer productivity, and real-world problem solving.</p>
+                </article>
+                <article class="cert-card">
+                    <div class="cert-card-head">
+                        <span class="cert-icon" aria-hidden="true"><i class="ph ph-sparkle"></i></span>
+                        <span class="cert-badge mono" data-i18n="certs.badge">Certified</span>
+                    </div>
+                    <h3 class="cert-title" data-i18n="certs.c2.title">Google AI Essentials</h3>
+                    <p class="cert-issuer mono" data-i18n="certs.c2.issuer">Google · Coursera</p>
+                    <p class="cert-desc" data-i18n="certs.c2.desc">Foundational training in generative AI, effective prompting techniques, and responsible AI usage in daily work.</p>
+                </article>
+            </div>
+        </section>
+
         <section id="contact" class="contact section-block section-reveal">
             <div class="section-head">
-                <span class="section-tag mono" data-i18n="contact.tag">04</span>
+                <span class="section-tag mono" data-i18n="contact.tag">05</span>
                 <h2 data-i18n="contact.title">Contact</h2>
                 <p class="section-lead" data-i18n="contact.lead">Use the form or the links beside it — I’ll reply by email.</p>
             </div>
@@ -350,6 +573,9 @@
     </footer>
 
     <script src="assets/js/i18n.js"></script>
+    <script src="assets/js/id-card.js"></script>
+    <script src="assets/js/skills-marquee.js"></script>
+    <script src="assets/js/github-projects.js"></script>
     <script src="assets/js/main.js"></script>
 </body>
 </html>

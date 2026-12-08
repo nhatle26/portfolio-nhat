@@ -1,0 +1,603 @@
+/* Skills — toolbar: dẫn + tab cùng hàng (mobile xếp dọc) */
+.skills-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  max-width: 1040px;
+  margin: 0 auto clamp(1.25rem, 3vw, 2rem);
+  padding: 0 clamp(0.25rem, 2vw, 0.5rem);
+}
+
+.skills-toolbar-lead {
+  flex: 1 1 200px;
+  max-width: 26rem;
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.skill-toggle {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: var(--skill-toggle-w);
+  max-width: 100%;
+  height: var(--skill-toggle-h);
+  padding: var(--skill-toggle-pad);
+  box-sizing: border-box;
+  border-radius: 999px;
+  background: var(--bg-muted);
+  border: 1px solid var(--border);
+  gap: 0;
+  flex-shrink: 0;
+}
+
+.skill-toggle-indicator {
+  position: absolute;
+  top: var(--skill-toggle-pad);
+  left: var(--skill-toggle-pad);
+  width: calc(50% - var(--skill-toggle-pad));
+  height: calc(100% - (var(--skill-toggle-pad) * 2));
+  border-radius: 999px;
+  background: var(--gradient);
+  box-shadow: 0 2px 12px var(--glow);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.skill-toggle[data-active="soft"] .skill-toggle-indicator {
+  transform: translateX(100%);
+}
+
+.skill-toggle-btn {
+  position: relative;
+  z-index: 1;
+  border: none;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  border-radius: 999px;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: color 0.25s ease;
+}
+
+.skill-toggle-btn.is-active {
+  color: #fff;
+}
+
+.skill-toggle-btn:focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 2px;
+}
+
+.skills-panel {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 clamp(0.25rem, 2vw, 0.5rem);
+}
+
+.skills-panel[hidden] {
+  display: none !important;
+}
+
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: 0.65rem 0.75rem;
+}
+
+.skill-grid--tech {
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+}
+
+.skill-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 100px;
+  padding: 0.85rem 0.6rem;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: rgba(16, 20, 30, 0.65);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  transition:
+    transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.skill-tile::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 0%, var(--glow) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 0;
+}
+
+.skill-tile:hover::before {
+  opacity: 1;
+}
+
+.skill-tile > * {
+  position: relative;
+  z-index: 1;
+}
+
+.skill-tile:hover {
+  transform: translateY(-5px) scale(1.02);
+  border-color: rgba(255, 122, 26, 0.55);
+  box-shadow: var(--shadow), 0 12px 32px var(--glow);
+}
+
+/* Phân biệt Technical Skills: Dạng thẻ nằm ngang, bo góc ít hơn */
+.skill-grid--tech .skill-tile {
+  flex-direction: row;
+  justify-content: flex-start;
+  padding: 0.75rem 1rem;
+  min-height: 60px;
+  gap: 1rem;
+  border-radius: 12px;
+  background: var(--bg-elevated);
+}
+
+.skill-grid--tech .skill-tile i {
+  font-size: 2rem;
+  transition: transform 0.3s ease;
+  display: flex;
+}
+
+.skill-tile img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.skill-tile-name {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.25;
+}
+
+.skill-grid--tech .skill-tile-name {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.skill-tile--soft .skill-tile-icon {
+  font-size: 1.75rem;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.skill-grid--soft .skill-tile {
+  min-height: 96px;
+}
+
+@media (max-width: 520px) {
+  .skill-grid,
+  .skill-grid--tech {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .skills-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .skill-toggle {
+    width: 100%;
+    max-width: 320px;
+    align-self: center;
+  }
+
+  :root {
+    --skill-toggle-w: min(100%, 320px);
+  }
+}
+
+
+/* —— Dossier Folder (2-Panel Spread) & Marquee Skills Section —— */
+.skills-dossier {
+  margin-top: 2rem;
+  padding-right: 46px;
+}
+
+.dossier-spread {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.75fr) minmax(0, 1.35fr);
+  align-items: stretch;
+  border-radius: 16px;
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.58);
+}
+
+.dossier-left {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(2rem, 3.8vw, 3rem) clamp(1.25rem, 2.5vw, 2rem);
+  background-color: #131a2b;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 0);
+  background-size: 12px 12px;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  border-right: 1px solid rgba(0, 0, 0, 0.75);
+  border-radius: 16px 4px 4px 16px;
+  box-shadow: inset -18px 0 28px -12px rgba(0, 0, 0, 0.75);
+}
+
+.dossier-pola-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  width: 100%;
+}
+
+.dossier-polaroid {
+  position: relative;
+  margin: 0;
+  width: min(250px, 100%);
+  padding: 12px 12px 18px;
+  background: #f1f5f9;
+  border-radius: 4px;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55);
+  transform: rotate(-3deg);
+  transition: transform 0.3s ease;
+}
+
+.dossier-polaroid:hover {
+  transform: rotate(-1deg) translateY(-4px);
+}
+
+.pola-clip-svg {
+  position: absolute;
+  top: -26px;
+  left: 50%;
+  transform: translateX(-50%) rotate(4deg);
+  width: 32px;
+  height: 68px;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.5));
+  z-index: 3;
+  pointer-events: none;
+}
+
+.pola-img-wrap {
+  width: 100%;
+  aspect-ratio: 4 / 4.6;
+  overflow: hidden;
+  background: #090b10;
+  border-radius: 2px;
+}
+
+.pola-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pola-caption {
+  margin-top: 10px;
+  text-align: center;
+  font-family: "Caveat", cursive;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.pola-note {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-family: "Caveat", cursive;
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--blue-bright);
+  white-space: pre-line;
+  transform: rotate(-3deg);
+}
+
+.pola-squiggle {
+  width: 72px;
+  height: 26px;
+  color: var(--accent-bright);
+}
+
+.dossier-folder {
+  position: relative;
+  min-width: 0;
+  background: linear-gradient(160deg, #131b2e 0%, #0d1322 100%);
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  border-left: none;
+  border-radius: 4px 16px 16px 4px;
+  padding: 1.5rem 1.35rem 1.75rem;
+  box-shadow: inset 12px 0 22px -12px rgba(0, 0, 0, 0.65);
+}
+
+.dossier-tab-top {
+  position: absolute;
+  top: -26px;
+  left: -1px;
+  padding: 4px 16px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #fff;
+  background: #1d4ed8;
+  border: 1px solid rgba(147, 197, 253, 0.4);
+  border-bottom: none;
+  border-radius: 8px 10px 0 0;
+}
+
+.dossier-tabs {
+  position: absolute;
+  top: 28px;
+  right: -45px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 2;
+}
+
+.dossier-tab {
+  writing-mode: vertical-rl;
+  width: 44px;
+  min-height: 122px;
+  padding: 12px 6px;
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  border-left: none;
+  border-radius: 0 10px 10px 0;
+  background: #141c30;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transform: translateX(-5px);
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.dossier-tab:hover {
+  transform: translateX(0);
+  color: var(--text);
+}
+
+.dossier-tab.is-active {
+  background: #0b0f19;
+  color: var(--accent-bright);
+  border-color: rgba(255, 122, 26, 0.6);
+  transform: translateX(2px);
+  box-shadow: 4px 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+.dossier-sheet {
+  position: relative;
+  background: #0b0f19;
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  border-radius: 10px;
+  padding: clamp(1.1rem, 2.5vw, 1.75rem);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
+  transform: rotate(-0.6deg);
+  transition: transform 0.25s ease;
+}
+
+.dossier-folder:hover .dossier-sheet {
+  transform: rotate(0deg);
+}
+
+.sheet-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  padding-bottom: 0.6rem;
+  border-bottom: 2px solid var(--accent);
+}
+
+.sheet-checked {
+  color: var(--accent-bright);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.sheet-title {
+  font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+  font-weight: 700;
+  margin: 0.9rem 0 1.1rem;
+  color: var(--text);
+}
+
+.skill-marquee {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+
+.skill-marquee-row {
+  overflow: hidden !important;
+  width: 100%;
+}
+
+.skill-marquee-track {
+  display: flex;
+  gap: 0;
+  width: max-content;
+  will-change: transform;
+}
+
+.skill-marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding-right: 0.85rem;
+  flex-shrink: 0;
+}
+
+.skill-marquee .skill-tile {
+  flex: 0 0 auto;
+  width: max-content;
+  min-width: 148px;
+  flex-direction: row;
+  justify-content: flex-start;
+  text-align: left;
+  padding: 0.72rem 1.05rem;
+  min-height: 56px;
+  gap: 0.75rem;
+  border-radius: 12px;
+  background: #101624;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  overflow: visible;
+}
+
+.skill-marquee .skill-tile::before {
+  display: none;
+}
+
+.skill-marquee .skill-tile i {
+  font-size: 1.55rem;
+  flex-shrink: 0;
+}
+
+.skill-marquee .skill-tile-name {
+  white-space: nowrap;
+  display: inline-block;
+  color: var(--text);
+}
+
+.sheet-tools {
+  margin-top: 1.15rem;
+  padding-top: 0.85rem;
+  border-top: 1px dashed rgba(148, 163, 184, 0.2);
+  font-size: 0.72rem;
+  color: var(--blue-bright);
+  letter-spacing: 0.04em;
+}
+
+.dossier-tags {
+  position: absolute;
+  bottom: -16px;
+  right: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.d-tag {
+  padding: 5px 11px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-radius: 4px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+}
+
+.d-tag--light {
+  background: #e2e8f0;
+  color: #0f172a;
+  transform: rotate(-3deg);
+}
+
+.d-tag--orange {
+  background: var(--accent);
+  color: #fff;
+  transform: rotate(3deg);
+}
+
+.d-tag--blue {
+  background: var(--blue);
+  color: #fff;
+  transform: rotate(-2deg);
+}
+
+@media (max-width: 900px) {
+  .dossier-spread {
+    grid-template-columns: 1fr;
+  }
+  .dossier-left {
+    border-right: 1px solid rgba(59, 130, 246, 0.3);
+    border-bottom: none;
+    border-radius: 16px 16px 4px 4px;
+  }
+  .dossier-folder {
+    border-left: 1px solid rgba(59, 130, 246, 0.35);
+    border-radius: 4px 4px 16px 16px;
+  }
+  .pola-note {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .skills-dossier {
+    padding-right: 0;
+  }
+  .dossier-tabs {
+    position: static;
+    flex-direction: row;
+    margin-bottom: 1rem;
+  }
+  .dossier-tab {
+    writing-mode: horizontal-tb;
+    width: auto;
+    min-height: 38px;
+    padding: 0 14px;
+    border: 1px solid rgba(59, 130, 246, 0.35);
+    border-radius: 8px;
+    transform: none;
+  }
+  .dossier-tab.is-active {
+    transform: none;
+  }
+  .idc-body {
+    grid-template-columns: 1fr 104px;
+  }
+  .idc-photo {
+    width: 102px;
+    height: 132px;
+  }
+}
+

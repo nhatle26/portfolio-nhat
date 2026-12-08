@@ -4,8 +4,8 @@ on:
   push:
     branches: [main]
   schedule:
-    # Run every day at 6:00 UTC
-    - cron: '0 6 * * *'
+    # Run every 2 hours
+    - cron: '0 */2 * * *'
   workflow_dispatch:
 
 permissions:
@@ -22,7 +22,7 @@ jobs:
           node-version: '20'
 
       - name: Fetch GitHub data
-        run: node fetch-github-data.js
+        run: node scripts/fetch-github-data.js
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 

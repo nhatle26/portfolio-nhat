@@ -8,33 +8,50 @@
       "nav.about": "Giới thiệu",
       "nav.skills": "Kỹ năng",
       "nav.projects": "Dự án",
+      "nav.certificates": "Chứng chỉ",
       "nav.contact": "Liên hệ",
       "lang.name_en": "English",
       "lang.name_vi": "Tiếng Việt",
       "lang.dropdown_aria": "Chọn ngôn ngữ",
-      "theme.toggle": "Chuyển giao diện sáng / tối",
       "nav.menu.open": "Mở menu",
       "nav.menu.close": "Đóng menu",
 
       "hero.kicker": "Hello, world",
       "hero.h1": "Xin chào, tôi là",
-      "hero.role": "Kỹ sư phần mềm · Lập trình web",
+      "hero.role": "Fullstack Developer Intern · PNV",
       "hero.desc":
-        "Sinh viên năm 2 tại Passerelles Numériques Vietnam, đam mê phát triển web. Tôi thích giao diện gọn, trải nghiệm tốt và học công nghệ mới.",
+        "Sinh viên CNTT tại Passerelles Numériques Vietnam, thích biến ý tưởng thành ứng dụng web thực tế. Luôn tò mò với công nghệ mới và sẵn sàng học hỏi từ đồng đội cùng các dự án thực tế.",
       "hero.cv": "Tải CV",
       "hero.cv_alert": "Cảm ơn bạn đã quan tâm! CV sẽ được gửi khi có liên kết tải — tạm thời liên hệ qua email hoặc form bên dưới.",
       "hero.projects": "Xem dự án",
+      "hero.scroll": "Cuộn xuống",
+      "hero.id_aria": "Thẻ ID — kéo để lắc, nhấn để lật mặt sau",
+      "hero.id_hint": "Kéo thẻ để lắc · Nhấn để lật",
       "badge.front": "Frontend & Backend",
       "badge.student": "Sinh viên IT",
+      "stats.tech": "Công nghệ",
+      "stats.projects": "Dự án GitHub",
+      "stats.certs": "Chứng chỉ Google AI",
+      "stats.role": "Sẵn sàng thực tập",
+
+      "journey.title": "Kinh nghiệm & Học vấn",
+      "journey.exp.badge": "Kinh nghiệm",
+      "journey.edu.badge": "Học vấn",
+      "journey.exp.title": "Thực tập sinh Fullstack — GetCloudGate (Security Zone)",
+      "journey.exp.desc": "Phát triển hệ thống Project & KPI Management bằng Next.js, React, TypeScript, FastAPI, PostgreSQL và Docker Compose.",
+      "journey.vti.title": "Chương trình Java Web Full-stack — VTI Academy",
+      "journey.vti.desc": "Học Java Core, Spring Boot, REST APIs, MySQL, ReactJS, Git, Agile/Scrum và ứng dụng AI hỗ trợ lập trình.",
+      "journey.pnv.title": "Cao đẳng Kỹ thuật Phần mềm — Passerelles Numériques Vietnam",
+      "journey.pnv.desc": "Đào tạo lập trình toàn thời gian tại Đà Nẵng, rèn luyện kỹ năng làm việc nhóm và dự án web thực tế.",
 
       "about.tag": "01",
       "about.title": "Về tôi",
       "about.lead": "Hành trình trở thành Fullstack Developer",
       "about.p1":
         "Tôi là sinh viên năm 2 tại Passerelles Numériques Vietnam (PNV). Với niềm đam mê mãnh liệt trong việc xây dựng ứng dụng web, tôi luôn nỗ lực kết hợp giữa thẩm mỹ giao diện và sự tối ưu ở hệ thống máy chủ. Mục tiêu của tôi là tạo ra những sản phẩm công nghệ mang lại giá trị thực cho người dùng.",
-      "about.li1": "Phát triển giao diện hiện đại với HTML, CSS, JavaScript và các UI Framework.",
-      "about.li2": "Xây dựng hệ thống Backend ổn định với PHP (Laravel), Python và MySQL.",
-      "about.li3": "Tư duy giải quyết vấn đề, quản lý mã nguồn với Git và làm việc nhóm hiệu quả.",
+      "about.li1": "Frontend: Next.js, React, TypeScript, JavaScript, HTML5 & CSS3.",
+      "about.li2": "Backend & Database: Python (FastAPI), Node.js, PHP (Laravel), Java, PostgreSQL & MySQL.",
+      "about.li3": "Công cụ & Quy trình: Docker Compose, Git, GitHub, Jira và Agile/Scrum.",
 
       "info.location": "Vị trí",
       "info.email": "Email",
@@ -45,7 +62,10 @@
 
       "skills.tag": "02",
       "skills.title": "Kỹ năng",
-      "skills.lead": "Chuyển tab để xem kỹ năng kỹ thuật và kỹ năng mềm.",
+      "skills.lead": "Chuyển tab bên phải hồ sơ để xem kỹ năng kỹ thuật và kỹ năng mềm.",
+      "skills.sheet_title": "Công nghệ & Kỹ năng cốt lõi",
+      "skills.pola_caption": "Đà Nẵng, Việt Nam · 2026",
+      "skills.pola_note": "← đây là mình\nlập trình & xây dựng web",
       "skills.tab.tech": "Kỹ thuật",
       "skills.tab.soft": "Kỹ năng mềm",
       "skills.aria": "Phân loại kỹ năng",
@@ -68,24 +88,45 @@
       "projects.featured.tag": "Nổi bật",
       "projects.featured.title": "Portfolio — trang này",
       "projects.featured.desc":
-        "Trang portfolio một trang: responsive, sáng/tối, tiếng Việt và tiếng Anh, chuyển động nhẹ và con trỏ tùy chỉnh. Danh sách dự án bên dưới cập nhật theo GitHub của mình.",
+        "Trang portfolio một trang: responsive, song ngữ Việt/Anh, chuyển động nhẹ và con trỏ tùy chỉnh. Danh sách dự án bên dưới cập nhật theo GitHub của mình.",
       "projects.featured.gh": "GitHub của tôi",
       "projects.featured.contact": "Liên hệ",
 
       "projects.pinned.title": "Dự án đang ghim",
       "projects.pinned.sub":
-        "Thứ tự do mình sắp xếp; nội dung hiển thị theo từng repo trên GitHub.",
+        "Các dự án trọng tâm được ghim lên đầu; tự động đồng bộ từ GitHub mỗi 1–2 giờ.",
+      "projects.pinned.tag": "Đã ghim",
 
-      "pin.library.desc":
-        "Hệ thống quản lý thư viện: mượn/trả sách, danh mục, người dùng — theo nội dung repo.",
-      "pin.basic.desc": "Website tĩnh / nền tảng HTML, CSS và JavaScript — bài tập hoặc demo giao diện.",
-      "pin.food.desc": "Ứng dụng / web chủ đề ẩm thực, đặt món — chi tiết theo repo.",
-      "pin.php.desc": "Dự án PHP: form, CRUD, làm việc với CSDL — tùy phạm vi trong repo.",
+      "repo.desc.library-management-system":
+        "Hệ thống quản lý thư viện theo kiến trúc MVC với PHP, HTML, CSS, JavaScript và MySQL; hỗ trợ quản lý sách, mượn/trả và CRUD.",
+      "repo.desc.FoodHUB":
+        "Website đặt đồ ăn đa cửa hàng (Admin, Vendor, Customer) xây dựng bằng Laravel 10, Blade, TailwindCSS, MySQL và Laravel Breeze.",
+      "repo.desc.Project-BasicWebsite":
+        "Website nền tảng giao diện tĩnh và tương tác cơ bản với HTML5, CSS3 và JavaScript thuần.",
+      "repo.desc.PHP-project":
+        "Ứng dụng web PHP xử lý form, xác thực dữ liệu và thao tác CRUD với cơ sở dữ liệu MySQL.",
+      "repo.desc.ShoppingApp":
+        "Ứng dụng mua sắm di động đa nền tảng phát triển bằng TypeScript và React Native.",
+      "repo.desc.portfolio-nhat":
+        "Trang portfolio cá nhân song ngữ Việt/Anh, responsive, tích hợp tự động cập nhật dữ liệu dự án từ GitHub.",
 
       "projects.api.title": "Các repo khác trên GitHub",
       "projects.api.sub": "Các repository công khai khác trên tài khoản của mình.",
 
-      "contact.tag": "04",
+      "certs.tag": "04",
+      "certs.title": "Chứng chỉ",
+      "certs.lead": "Các chứng chỉ chuyên môn và chương trình đào tạo đã hoàn thành.",
+      "certs.badge": "Đã hoàn thành",
+      "certs.c1.title": "Google AI Professional Certificate",
+      "certs.c1.issuer": "Google · Coursera",
+      "certs.c1.desc":
+        "Chứng chỉ chuyên sâu về ứng dụng AI vào quy trình phát triển phần mềm, tối ưu năng suất và giải quyết bài toán thực tế.",
+      "certs.c2.title": "Google AI Essentials",
+      "certs.c2.issuer": "Google · Coursera",
+      "certs.c2.desc":
+        "Nền tảng kiến thức về trí tuệ nhân tạo, kỹ thuật viết prompt hiệu quả và ứng dụng AI có trách nhiệm trong công việc.",
+
+      "contact.tag": "05",
       "contact.title": "Liên hệ",
       "contact.lead":
         "Cứ nhắn qua form hoặc các kênh bên cạnh — mình sẽ phản hồi qua email.",
@@ -118,34 +159,51 @@
       "nav.about": "About",
       "nav.skills": "Skills",
       "nav.projects": "Projects",
+      "nav.certificates": "Certificates",
       "nav.contact": "Contact",
       "lang.name_en": "English",
       "lang.name_vi": "Tiếng Việt",
       "lang.dropdown_aria": "Choose language",
-      "theme.toggle": "Toggle light / dark theme",
       "nav.menu.open": "Open menu",
       "nav.menu.close": "Close menu",
 
       "hero.kicker": "Hello, world",
       "hero.h1": "Hi, I'm",
-      "hero.role": "Web Developer · IT Student",
+      "hero.role": "Fullstack Developer Intern",
       "hero.desc":
-        "Second-year student at Passerelles Numériques Vietnam. I enjoy building clear UIs, straightforward logic, and picking up tools that help ship useful web projects.",
+        "IT student at Passerelles Numériques Vietnam who enjoys turning ideas into real web applications. Curious about new technologies and always ready to learn from teammates and real projects.",
       "hero.cv": "Download CV",
       "hero.cv_alert":
         "Thanks for your interest! A CV link can be added later — for now, reach out via email or the contact form below.",
       "hero.projects": "View projects",
+      "hero.scroll": "Scroll",
+      "hero.id_aria": "Developer ID card — drag to swing, click to flip",
+      "hero.id_hint": "Drag to swing · Click to flip",
       "badge.front": "Frontend & Backend",
       "badge.student": "IT Student",
+      "stats.tech": "Tech Stack",
+      "stats.projects": "GitHub Projects",
+      "stats.certs": "Google AI Certs",
+      "stats.role": "Intern Ready",
+
+      "journey.title": "Experience & Education",
+      "journey.exp.badge": "Experience",
+      "journey.edu.badge": "Education",
+      "journey.exp.title": "Fullstack Developer Intern — GetCloudGate (Security Zone)",
+      "journey.exp.desc": "Built Project & KPI Management System using Next.js, React, TypeScript, FastAPI, PostgreSQL, and Docker Compose.",
+      "journey.vti.title": "Java Web Full-stack Developer Program — VTI Academy",
+      "journey.vti.desc": "Learning Java Core, Spring Boot, REST APIs, MySQL, ReactJS, Git, and Agile/Scrum with AI-assisted workflows.",
+      "journey.pnv.title": "Diploma in Software Engineering — Passerelles Numériques Vietnam",
+      "journey.pnv.desc": "Da Nang College — Full-time software engineering training, teamwork, and real-world web projects.",
 
       "about.tag": "01",
       "about.title": "About me",
       "about.lead": "My Journey to becoming a Fullstack Developer",
       "about.p1":
         "I am a 2nd-year student at Passerelles Numériques Vietnam (PNV). Driven by a passion for building web applications, I strive to bridge the gap between intuitive UI and robust server-side logic. My goal is to develop technology solutions that provide real value to users.",
-      "about.li1": "Developing modern interfaces with HTML, CSS, JS, and UI frameworks.",
-      "about.li2": "Building stable Backend systems using PHP (Laravel), Python, and MySQL.",
-      "about.li3": "Problem-solving mindset, version control with Git, and effective teamwork.",
+      "about.li1": "Frontend: Next.js, React, TypeScript, JavaScript, HTML5, and CSS3.",
+      "about.li2": "Backend & Database: Python (FastAPI), Node.js, PHP (Laravel), Java, PostgreSQL, and MySQL.",
+      "about.li3": "Tools & Workflow: Docker Compose, Git, GitHub, Jira, and Agile/Scrum.",
 
       "info.location": "Location",
       "info.email": "Email",
@@ -156,7 +214,10 @@
 
       "skills.tag": "02",
       "skills.title": "Skills",
-      "skills.lead": "Switch tabs to see technical skills and soft skills.",
+      "skills.lead": "Switch folder tabs on the right to view technical and soft skills.",
+      "skills.sheet_title": "Core Technologies & Skills",
+      "skills.pola_caption": "Da Nang, Vietnam · 2026",
+      "skills.pola_note": "← that's me\nbuilding web apps",
       "skills.tab.tech": "Technical",
       "skills.tab.soft": "Soft skills",
       "skills.aria": "Skill category",
@@ -179,24 +240,45 @@
       "projects.featured.tag": "Featured",
       "projects.featured.title": "Portfolio — this site",
       "projects.featured.desc":
-        "A one-page portfolio: responsive, light and dark mode, English and Vietnamese, subtle motion, and a custom cursor. The project list below stays in step with my GitHub.",
+        "A one-page portfolio: responsive, English and Vietnamese, subtle motion, and a custom cursor. The project list below stays in step with my GitHub.",
       "projects.featured.gh": "My GitHub",
       "projects.featured.contact": "Contact",
 
       "projects.pinned.title": "Pinned projects",
       "projects.pinned.sub":
-        "Order is mine to set; what you see is pulled from each repo on GitHub.",
+        "Highlighted projects pinned at the top; automatically synced from GitHub every 1–2 hours.",
+      "projects.pinned.tag": "Pinned",
 
-      "pin.library.desc":
-        "Library-style system: lending, catalog, users — as implemented in the repo.",
-      "pin.basic.desc": "Static / foundational site with HTML, CSS, and JavaScript — coursework or UI practice.",
-      "pin.food.desc": "Food or ordering-themed app or site — see the repo for scope.",
-      "pin.php.desc": "PHP work: forms, CRUD, database usage — depending on what’s in the repo.",
+      "repo.desc.library-management-system":
+        "Library management web app with a clear MVC structure using PHP, HTML, CSS, JavaScript, and MySQL for book catalog and borrow/return CRUD.",
+      "repo.desc.FoodHUB":
+        "Multi-vendor food ordering website built with Laravel 10, Blade, TailwindCSS, and MySQL featuring Admin, Vendor, and Customer roles via Laravel Breeze.",
+      "repo.desc.Project-BasicWebsite":
+        "Foundational responsive website and interactive UI components built with HTML5, CSS3, and vanilla JavaScript.",
+      "repo.desc.PHP-project":
+        "Dynamic PHP web application handling forms, validation, and MySQL database CRUD operations.",
+      "repo.desc.ShoppingApp":
+        "Cross-platform mobile shopping application built with TypeScript and React Native.",
+      "repo.desc.portfolio-nhat":
+        "Bilingual one-page personal portfolio with responsive layout and automated GitHub project synchronization.",
 
       "projects.api.title": "Other public repos",
       "projects.api.sub": "Other public repositories on my account.",
 
-      "contact.tag": "04",
+      "certs.tag": "04",
+      "certs.title": "Certificates",
+      "certs.lead": "Professional certifications and completed training programs.",
+      "certs.badge": "Certified",
+      "certs.c1.title": "Google AI Professional Certificate",
+      "certs.c1.issuer": "Google · Coursera",
+      "certs.c1.desc":
+        "Professional certification covering practical AI workflows, developer productivity, and real-world problem solving.",
+      "certs.c2.title": "Google AI Essentials",
+      "certs.c2.issuer": "Google · Coursera",
+      "certs.c2.desc":
+        "Foundational training in generative AI, effective prompting techniques, and responsible AI usage in daily work.",
+
+      "contact.tag": "05",
       "contact.title": "Contact",
       "contact.lead":
         "Use the form or the links beside it — I’ll reply by email.",

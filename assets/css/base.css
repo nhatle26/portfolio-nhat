@@ -1,0 +1,307 @@
+/* —— 60-30-10 Palette: Midnight Black (60%) · Electric Blue (30%) · Sunset Orange (10%) —— */
+:root {
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --bg: #090b10;
+  --bg-elevated: #10141e;
+  --bg-muted: #161c2a;
+  --text: #f3f5f8;
+  --text-muted: #94a3b8;
+  --border: rgba(59, 130, 246, 0.22);
+
+  --blue: #2563eb;
+  --blue-bright: #3b82f6;
+  --blue-soft: rgba(37, 99, 235, 0.14);
+
+  --accent: #ff7a1a;
+  --accent-bright: #ff9447;
+  --accent-2: #2563eb;
+  --gradient: linear-gradient(135deg, #3b82f6 0%, #2563eb 55%, #ff7a1a 100%);
+  --glow: rgba(255, 122, 26, 0.28);
+  --glow-blue: rgba(37, 99, 235, 0.28);
+
+  --header-bg: rgba(9, 11, 16, 0.86);
+  --shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+  --radius: 16px;
+  --radius-lg: 24px;
+
+  --cursor-ring: rgba(255, 122, 26, 0.5);
+  --cursor-dot: #ff7a1a;
+
+  --section-enter: 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+
+  --skill-toggle-h: 44px;
+  --skill-toggle-pad: 3px;
+  --skill-toggle-w: 280px;
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .section-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 18% 12%, rgba(37, 99, 235, 0.16), transparent 38%),
+    radial-gradient(circle at 82% 28%, rgba(255, 122, 26, 0.08), transparent 34%),
+    var(--bg);
+  overflow-x: hidden;
+  transition: background 0.35s ease, color 0.35s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Khóa kéo ảnh trên toàn trang */
+img {
+  -webkit-user-drag: none;
+  -khtml-user-drag: none;
+  -moz-user-drag: none;
+  -o-user-drag: none;
+  user-drag: none;
+  user-select: none;
+}
+
+body.nav-open {
+  overflow: hidden;
+}
+
+/* Lưới nhẹ — Electric Blue subtle grid trên Midnight Black */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(59, 130, 246, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59, 130, 246, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+  z-index: -1;
+  opacity: 0.75;
+}
+
+/* Custom canvas cursor trail */
+#cursorTrail {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+@media (pointer: fine) {
+  #cursorTrail {
+    display: block;
+  }
+
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button,
+  body.has-custom-cursor .magnetic,
+  body.has-custom-cursor input,
+  body.has-custom-cursor textarea,
+  body.has-custom-cursor label {
+    cursor: none;
+  }
+
+  body.has-custom-cursor .cursor-ring.is-hover {
+    width: 52px;
+    height: 52px;
+    border-color: var(--accent-bright);
+    opacity: 0.9;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-muted);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gradient);
+  border-radius: 10px;
+}
+
+
+/* Sections */
+.section-block {
+  padding: clamp(3rem, 8vw, 5rem) clamp(1rem, 4vw, 3rem);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-head {
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+  text-align: center;
+}
+
+.section-tag {
+  display: inline-block;
+  font-size: 0.8rem;
+  color: var(--accent-bright);
+  margin-bottom: 0.5rem;
+}
+
+.section-head h2 {
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
+}
+
+.section-lead {
+  color: var(--text-muted);
+  max-width: 36rem;
+  margin: 0 auto;
+}
+
+.github-source-note {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  max-width: 40rem;
+  margin: 0.75rem auto 0;
+  line-height: 1.5;
+  opacity: 0.9;
+}
+
+/* Scroll reveal */
+.section-reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition:
+    opacity var(--section-enter),
+    transform var(--section-enter);
+}
+
+.section-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* —— Visual Polish: Scroll Progress, Ambient Orbs, Stats, Timeline, Spotlight —— */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--blue-bright), var(--accent));
+  box-shadow: 0 0 12px var(--glow);
+  z-index: 2000;
+  transition: width 0.08s linear;
+}
+
+.ambient-orbs {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -2;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: 0.22;
+  animation: orb-drift 18s ease-in-out infinite alternate;
+}
+
+.orb--blue {
+  width: 460px;
+  height: 460px;
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.85), transparent 70%);
+  top: -120px;
+  left: -100px;
+}
+
+.orb--orange {
+  width: 380px;
+  height: 380px;
+  background: radial-gradient(circle, rgba(255, 122, 26, 0.7), transparent 70%);
+  bottom: 10%;
+  right: -120px;
+  animation-delay: -6s;
+}
+
+@keyframes orb-drift {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(40px, -30px) scale(1.08); }
+}
+
+.skill-grid--tech .devicon-nextjs-plain {
+  color: var(--text);
+}
+
+
+/* Mouse-tracking Spotlight */
+.spotlight-card,
+.repo-card,
+.cert-card,
+.skill-tile {
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight-card::after,
+.repo-card::after,
+.cert-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    360px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(59, 130, 246, 0.16),
+    rgba(255, 122, 26, 0.08) 45%,
+    transparent 75%
+  );
+  transition: opacity 0.25s ease;
+}
+
+.spotlight-card:hover::after,
+.repo-card:hover::after,
+.cert-card:hover::after {
+  opacity: 1;
+}
+
+@media (max-width: 760px) {
+  .hero-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+

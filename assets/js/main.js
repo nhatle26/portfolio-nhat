@@ -1,7 +1,6 @@
 (function () {
   "use strict";
 
-  const THEME_KEY = "portfolio-theme";
   const FORM_EMAIL = "leminhnhat1326@gmail.com";
   const FORMSUBMIT_AJAX = "https://formsubmit.co/ajax/" + encodeURIComponent(FORM_EMAIL);
 
@@ -13,56 +12,10 @@
     return fallback !== undefined ? fallback : key;
   }
 
-  function getStoredTheme() {
-    try {
-      return localStorage.getItem(THEME_KEY);
-    } catch {
-      return null;
-    }
-  }
-
-  function setStoredTheme(value) {
-    try {
-      localStorage.setItem(THEME_KEY, value);
-    } catch {
-      /* ignore */
-    }
-  }
-
-  function applyTheme(theme) {
-    const root = document.documentElement;
-    if (theme === "dark" || theme === "light") {
-      root.setAttribute("data-theme", theme);
-      root.style.colorScheme = theme === "dark" ? "dark" : "light";
-      setStoredTheme(theme);
-      const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) {
-        meta.setAttribute("content", theme === "dark" ? "#0a0f1a" : "#fffdf9");
-      }
-    }
-  }
-
-  function initTheme() {
-    const stored = getStoredTheme();
-    if (stored === "dark" || stored === "light") {
-      applyTheme(stored);
-      return;
-    }
-    applyTheme("dark");
-  }
+  document.documentElement.style.colorScheme = "dark";
 
   if (typeof PortfolioI18n !== "undefined") {
     PortfolioI18n.initLocale();
-  }
-
-  initTheme();
-
-  const themeToggle = document.getElementById("themeToggle");
-  if (themeToggle) {
-    themeToggle.addEventListener("click", () => {
-      const current = document.documentElement.getAttribute("data-theme") || "dark";
-      applyTheme(current === "dark" ? "light" : "dark");
-    });
   }
 
   const langDropdown = document.getElementById("langDropdown");
@@ -141,7 +94,7 @@
   if (btnCv) {
     btnCv.addEventListener("click", (e) => {
       e.preventDefault(); // Ngăn chặn hành vi mặc định của nút nếu có
-      const cvPath = "CV_FullStack_LeMinhNhat.pdf"; // Đường dẫn tương đối đến file CV
+      const cvPath = "assets/cv/CV_FullStack_LeMinhNhat.pdf"; // Đường dẫn tương đối đến file CV
       const link = document.createElement('a');
       link.href = cvPath;
       link.download = 'LeMinhNhat_CV.pdf'; // Tên file sẽ được tải về
@@ -156,30 +109,6 @@
     const div = document.createElement("div");
     div.textContent = String(str);
     return div.innerHTML;
-  }
-
-  /* Skills tabs */
-  const skillToggle = document.getElementById("skillToggle");
-  const tabTechnical = document.getElementById("tab-technical");
-  const tabSoft = document.getElementById("tab-soft");
-  const panelTechnical = document.getElementById("panel-technical");
-  const panelSoft = document.getElementById("panel-soft");
-
-  function activateSkillTab(panel) {
-    if (!skillToggle || !tabTechnical || !tabSoft || !panelTechnical || !panelSoft) return;
-    const isTech = panel === "technical";
-    skillToggle.dataset.active = isTech ? "technical" : "soft";
-    tabTechnical.classList.toggle("is-active", isTech);
-    tabSoft.classList.toggle("is-active", !isTech);
-    tabTechnical.setAttribute("aria-selected", String(isTech));
-    tabSoft.setAttribute("aria-selected", String(!isTech));
-    panelTechnical.hidden = !isTech;
-    panelSoft.hidden = isTech;
-  }
-
-  if (tabTechnical && tabSoft) {
-    tabTechnical.addEventListener("click", () => activateSkillTab("technical"));
-    tabSoft.addEventListener("click", () => activateSkillTab("soft"));
   }
 
   /* Contact form — FormSubmit AJAX → email */
@@ -313,153 +242,6 @@
   }
 
   document.querySelectorAll(".hero-photo img").forEach((img) => markFallback(img, ".hero-photo"));
-  document.querySelectorAll(".about-frame img").forEach((img) => markFallback(img, ".about-frame"));
-
-  /* GitHub API + ngôn ngữ theo repo (không hiển thị %) */
-  const projectsSection = document.querySelector("[data-github-user]");
-  const GITHUB_USER = projectsSection?.dataset.githubUser || "nhatle26";
-  const pinnedReposRaw = projectsSection?.dataset.pinnedRepos || "";
-
-  function parsePinnedRepos(raw) {
-    return raw
-      .split(",")
-      .map((s) => s.trim())
-      .filter(Boolean)
-      .map((entry) => {
-        if (entry.includes("/")) {
-          const idx = entry.indexOf("/");
-          const owner = entry.slice(0, idx).trim();
-          const repo = entry.slice(idx + 1).trim();
-          if (!owner || !repo) return null;
-          return { owner, repo, key: `${owner}/${repo}`.toLowerCase() };
-        }
-        return { owner: GITHUB_USER, repo: entry, key: `${GITHUB_USER}/${entry}`.toLowerCase() };
-      })
-      .filter(Boolean);
-  }
-
-  const pinnedItems = parsePinnedRepos(pinnedReposRaw);
-  const pinnedRepoSet = new Set(pinnedItems.map((p) => p.key));
-
-  const langCache = new Map();
-
-  function formatLangNames(langObj) {
-    if (!langObj || typeof langObj !== "object") return "";
-    return Object.entries(langObj)
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, 6)
-      .map(([name]) => name)
-      .join(" · ");
-  }
-
-  async function fetchLanguagesFormatted(owner, repo) {
-    const key = `${owner}/${repo}`;
-    if (langCache.has(key)) return langCache.get(key);
-    try {
-      const r = await fetch(
-        `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/languages`
-      );
-      if (!r.ok) {
-        langCache.set(key, null);
-        return null;
-      }
-      const data = await r.json();
-      const s = formatLangNames(data) || null;
-      langCache.set(key, s);
-      return s;
-    } catch {
-      langCache.set(key, null);
-      return null;
-    }
-  }
-
-  function applyLocaleToDocument() {
-    if (typeof PortfolioI18n === "undefined" || !PortfolioI18n.apply) return;
-    const lang = document.documentElement.getAttribute("lang") || "en";
-    PortfolioI18n.apply(lang);
-  }
-
-  async function loadGitHubData() {
-    const profileEl = document.getElementById("githubProfile");
-    const reposEl = document.getElementById("githubRepos");
-    const pinnedEl = document.getElementById("pinnedRepos");
-    if (!profileEl || !reposEl || !pinnedEl) return;
-
-    try {
-      const response = await fetch('assets/data/github-data.json');
-      if (!response.ok) throw new Error("Local data not found");
-      const data = await response.json();
-
-      const { profile, pinned, others } = data;
-
-      // Render Profile
-      const locationHtml = profile.location
-        ? `<span><i class="ph ph-map-pin"></i> ${escapeHtml(profile.location)}</span>`
-        : "";
-      profileEl.innerHTML = `
-        <div class="github-profile-inner">
-          <a href="${escapeHtml(profile.html_url)}" target="_blank" rel="noopener noreferrer">
-            <img class="github-avatar" src="${escapeHtml(profile.avatar_url)}" alt="" width="72" height="72" loading="lazy" decoding="async">
-            <p class="github-login" style="margin-top:0.75rem">@${escapeHtml(profile.login)}</p>
-          </a>
-          <p class="github-bio">${profile.bio ? escapeHtml(profile.bio) : "—"}</p>
-          <div class="github-meta">
-            <span><i class="ph ph-folder-open"></i> ${Number(profile.public_repos) || 0} ${escapeHtml(tr("github.repos_count"))}</span>
-            ${locationHtml}
-          </div>
-          <a class="github-open" href="${escapeHtml(profile.html_url)}" target="_blank" rel="noopener noreferrer"><i class="ph ph-github-logo"></i> ${escapeHtml(tr("github.open_btn"))}</a>
-        </div>
-      `;
-
-      // Render Pinned
-      pinnedEl.innerHTML = "";
-      pinned.forEach(repo => {
-        const badge = (repo.language || repo.name).substring(0, 4).toUpperCase();
-        const div = document.createElement("div");
-        div.innerHTML = `
-          <a href="${repo.html_url}" class="repo-card repo-card--pinned" target="_blank" rel="noopener noreferrer">
-            <span class="repo-card-badge mono">${escapeHtml(badge)}</span>
-            <span class="repo-card-name">${escapeHtml(repo.name)}</span>
-            <p class="repo-card-desc">${repo.description ? escapeHtml(repo.description) : escapeHtml(tr("github.no_desc"))}</p>
-            <div class="repo-lang-row"><span class="repo-lang-key" data-i18n="github.langs">${escapeHtml(tr("github.langs"))}</span> <span class="repo-lang-val mono">${escapeHtml(repo.formattedLangs || "—")}</span></div>
-            <div class="repo-card-meta"><span><i class="ph ph-github-logo"></i> ${escapeHtml(repo.full_name)}</span></div>
-          </a>`;
-        pinnedEl.appendChild(div.firstElementChild);
-      });
-
-      // Render Others
-      reposEl.innerHTML = "";
-      others.forEach(repo => {
-        const a = document.createElement("a");
-        a.href = repo.html_url; a.className = "repo-card"; a.target = "_blank"; a.rel = "noopener noreferrer";
-        a.innerHTML = `
-          <span class="repo-card-name">${escapeHtml(repo.name)}</span>
-          <p class="repo-card-desc">${repo.description ? escapeHtml(repo.description) : escapeHtml(tr("github.no_desc"))}</p>
-          <div class="repo-lang-row"><span class="repo-lang-key" data-i18n="github.langs">${escapeHtml(tr("github.langs"))}</span> <span class="repo-lang-val mono">${escapeHtml(repo.formattedLangs || "—")}</span></div>
-          <div class="repo-card-meta">
-            <span><i class="ph ph-code"></i> ${repo.language ? escapeHtml(repo.language) : "—"}</span>
-            <span><i class="ph ph-star"></i> ${repo.stargazers_count}</span>
-          </div>`;
-        reposEl.appendChild(a);
-      });
-
-      applyLocaleToDocument();
-    } catch {
-      // Fallback nếu không có file local
-      if (pinnedEl) pinnedEl.innerHTML = `<p class="repos-status">${escapeHtml(tr("github.error"))}</p>`;
-      profileEl.innerHTML = `<div class="github-error">${escapeHtml(tr("github.error"))} <a href="https://github.com/${escapeHtml(GITHUB_USER)}" target="_blank" rel="noopener noreferrer">${escapeHtml(tr("github.open_profile"))}</a></div>`;
-      reposEl.innerHTML = `<div class="repos-error">${escapeHtml(tr("github.error_repos"))} <a href="https://github.com/${escapeHtml(GITHUB_USER)}?tab=repositories" target="_blank" rel="noopener noreferrer">github.com/${escapeHtml(GITHUB_USER)}</a></div>`;
-    }
-  }
-
-  loadGitHubData();
-
-  document.addEventListener("localechange", () => {
-    const loading = document.querySelector("#githubRepos .repos-loading");
-    if (loading && loading.dataset.i18n) {
-      loading.textContent = tr("github.loading");
-    }
-  });
 
   /* Typewriter effect */
   const typewriterElement = document.getElementById("typewriter");
@@ -526,7 +308,7 @@
       ctx.clearRect(0, 0, width, height);
       for (let i = 0; i < particles.length; i++) {
         let p = particles[i];
-        ctx.fillStyle = `rgba(244, 114, 182, ${p.life})`;
+        ctx.fillStyle = `rgba(255, 122, 26, ${p.life * 0.85})`;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
         ctx.fill();
@@ -545,4 +327,49 @@
     }
     animateParticles();
   }
+
+  /* Scroll Progress Bar */
+  const scrollProgress = document.getElementById("scrollProgress");
+  if (scrollProgress) {
+    const updateProgress = () => {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+      scrollProgress.style.width = `${pct}%`;
+    };
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    updateProgress();
+  }
+
+  /* Mouse-tracking Card Spotlight */
+  document.addEventListener(
+    "mousemove",
+    (e) => {
+      const card = e.target.closest(".spotlight-card, .repo-card, .cert-card");
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
+      card.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
+    },
+    { passive: true }
+  );
+
+  /* Animated Stat Counters */
+  document.querySelectorAll(".stat-num[data-count]").forEach((el) => {
+    const target = Number(el.dataset.count);
+    const suffix = el.dataset.suffix || "";
+    if (!Number.isFinite(target) || target <= 0) return;
+    let current = 0;
+    const step = Math.max(1, Math.ceil(target / 24));
+    const timer = setInterval(() => {
+      current += step;
+      if (current >= target) {
+        el.textContent = `${target}${suffix}`;
+        clearInterval(timer);
+      } else {
+        el.textContent = `${current}${suffix}`;
+      }
+    }, 35);
+  });
+
 })();
