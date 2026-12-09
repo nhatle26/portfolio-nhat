@@ -138,13 +138,17 @@
     const locationHtml = profile.location
       ? `<span><i class="ph ph-map-pin"></i> ${escapeHtml(profile.location)}</span>`
       : "";
+    const bioHtml =
+      profile.bio && profile.bio.trim()
+        ? `<p class="github-bio">${escapeHtml(profile.bio.trim())}</p>`
+        : "";
     profileEl.innerHTML = `
       <div class="github-profile-inner">
         <a href="${escapeHtml(profile.html_url)}" target="_blank" rel="noopener noreferrer">
           <img class="github-avatar" src="${escapeHtml(profile.avatar_url)}" alt="" width="72" height="72" loading="lazy" decoding="async">
           <p class="github-login" style="margin-top:0.75rem">@${escapeHtml(profile.login)}</p>
         </a>
-        <p class="github-bio">${profile.bio ? escapeHtml(profile.bio) : "—"}</p>
+        ${bioHtml}
         <div class="github-meta">
           <span><i class="ph ph-folder-open"></i> ${Number(profile.public_repos) || 0} ${escapeHtml(tr("github.repos_count"))}</span>
           ${locationHtml}

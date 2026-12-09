@@ -525,6 +525,11 @@
   gap: 8px;
 }
 
+.sheet-tools[hidden],
+.dossier-tags[hidden] {
+  display: none;
+}
+
 .d-tag {
   padding: 5px 11px;
   font-size: 0.68rem;

@@ -20,25 +20,26 @@
       "hero.h1": "Xin chào, tôi là",
       "hero.role": "Fullstack Developer Intern · PNV",
       "hero.desc":
-        "Sinh viên CNTT tại Passerelles Numériques Vietnam, thích biến ý tưởng thành ứng dụng web thực tế. Luôn tò mò với công nghệ mới và sẵn sàng học hỏi từ đồng đội cùng các dự án thực tế.",
+        "Sinh viên năm 3 ngành Kỹ thuật phần mềm tại Passerelles Numériques Vietnam. Mình làm Fullstack từ giao diện đến cơ sở dữ liệu, gồm kỳ thực tập với Next.js, FastAPI, PostgreSQL và Docker Compose.",
       "hero.cv": "Tải CV",
       "hero.cv_alert": "Cảm ơn bạn đã quan tâm! CV sẽ được gửi khi có liên kết tải — tạm thời liên hệ qua email hoặc form bên dưới.",
       "hero.projects": "Xem dự án",
       "hero.scroll": "Cuộn xuống",
       "hero.id_aria": "Thẻ ID — kéo để lắc, nhấn để lật mặt sau",
       "hero.id_hint": "Kéo thẻ để lắc · Nhấn để lật",
-      "badge.front": "Frontend & Backend",
+      "badge.front": "Fullstack Developer",
       "badge.student": "Sinh viên IT",
-      "stats.tech": "Công nghệ",
-      "stats.projects": "Dự án GitHub",
+      "stats.projects": "Dự án web",
+      "stats.intern": "Thực tập Fullstack",
+      "stats.team": "Thành viên đã dẫn dắt",
       "stats.certs": "Chứng chỉ Google AI",
-      "stats.role": "Sẵn sàng thực tập",
 
       "journey.title": "Kinh nghiệm & Học vấn",
       "journey.exp.badge": "Kinh nghiệm",
       "journey.edu.badge": "Học vấn",
       "journey.exp.title": "Thực tập sinh Fullstack — GetCloudGate (Security Zone)",
-      "journey.exp.desc": "Phát triển hệ thống Project & KPI Management bằng Next.js, React, TypeScript, FastAPI, PostgreSQL và Docker Compose.",
+      "journey.exp.desc":
+        "Hệ thống Project & KPI Management: xây tab Overview trên trang chi tiết dự án bằng Next.js, React và TypeScript; viết logic tính KPI và dashboard cá nhân cho từng thành viên; kết nối FastAPI với PostgreSQL; sửa lỗi. Môi trường chạy bằng Docker Compose.",
       "journey.vti.title": "Chương trình Java Web Full-stack — VTI Academy",
       "journey.vti.desc": "Học Java Core, Spring Boot, REST APIs, MySQL, ReactJS, Git, Agile/Scrum và ứng dụng AI hỗ trợ lập trình.",
       "journey.pnv.title": "Cao đẳng Kỹ thuật Phần mềm — Passerelles Numériques Vietnam",
@@ -46,11 +47,11 @@
 
       "about.tag": "01",
       "about.title": "Về tôi",
-      "about.lead": "Hành trình trở thành Fullstack Developer",
+      "about.lead": "Fullstack từ giao diện đến cơ sở dữ liệu",
       "about.p1":
-        "Tôi là sinh viên năm 2 tại Passerelles Numériques Vietnam (PNV). Với niềm đam mê mãnh liệt trong việc xây dựng ứng dụng web, tôi luôn nỗ lực kết hợp giữa thẩm mỹ giao diện và sự tối ưu ở hệ thống máy chủ. Mục tiêu của tôi là tạo ra những sản phẩm công nghệ mang lại giá trị thực cho người dùng.",
+        "Tôi là sinh viên năm 3 tại Passerelles Numériques Vietnam (bằng Cao đẳng Kỹ thuật phần mềm, 09/2024 – 10/2027) và đang học chương trình Java Web Full-stack tại VTI Academy. Tôi đã dẫn dắt nhóm 4 người, và đang học Java cùng Spring Boot.",
       "about.li1": "Frontend: Next.js, React, TypeScript, JavaScript, HTML5 & CSS3.",
-      "about.li2": "Backend & Database: Python (FastAPI), Node.js, PHP (Laravel), Java, PostgreSQL & MySQL.",
+      "about.li2": "Từ backend đến database: FastAPI, PostgreSQL, PHP (Laravel) và MySQL. Java và Spring Boot đang được học; Node.js ở mức cơ bản.",
       "about.li3": "Công cụ & Quy trình: Docker Compose, Git, GitHub, Jira và Agile/Scrum.",
 
       "info.location": "Vị trí",
@@ -59,11 +60,13 @@
       "info.org": "Tổ chức",
       "info.status": "Trạng thái",
       "info.availability": "Sẵn sàng",
+      "about.li3_status": "Sẵn sàng thực tập",
 
       "skills.tag": "02",
       "skills.title": "Kỹ năng",
       "skills.lead": "Chuyển tab bên phải hồ sơ để xem kỹ năng kỹ thuật và kỹ năng mềm.",
       "skills.sheet_title": "Công nghệ & Kỹ năng cốt lõi",
+      "skills.soft_sheet_title": "Kỹ năng mềm & Làm việc nhóm",
       "skills.pola_caption": "Đà Nẵng, Việt Nam · 2026",
       "skills.pola_note": "← đây là mình\nlập trình & xây dựng web",
       "skills.tab.tech": "Kỹ thuật",
@@ -82,15 +85,20 @@
       "projects.tag": "03",
       "projects.title": "Dự án",
       "projects.lead":
-        "Trên là vài dự án mình muốn làm nổi bật; phía dưới là thêm các project khác trên GitHub.",
+        "Dự án thực tập và dự án nhóm được đưa lên trước; bên dưới là thêm các repository trên GitHub.",
       "projects.github_source_note":
         "Mô tả và phần ngôn ngữ trên thẻ theo thông tin từng repository trên GitHub.",
-      "projects.featured.tag": "Nổi bật",
-      "projects.featured.title": "Portfolio — trang này",
-      "projects.featured.desc":
-        "Trang portfolio một trang: responsive, song ngữ Việt/Anh, chuyển động nhẹ và con trỏ tùy chỉnh. Danh sách dự án bên dưới cập nhật theo GitHub của mình.",
-      "projects.featured.gh": "GitHub của tôi",
-      "projects.featured.contact": "Liên hệ",
+      "projects.kpi.tag": "Thực tập Fullstack",
+      "projects.kpi.title": "Project & KPI Management System",
+      "projects.kpi.desc":
+        "Kỳ thực tập Fullstack tại GetCloudGate (Security Zone), 06–08/2026. Mình xây tab Overview trên trang chi tiết dự án (Next.js, React, TypeScript), viết logic tính KPI, làm dashboard cá nhân cho từng thành viên, kết nối FastAPI với PostgreSQL và sửa lỗi. Hệ thống chạy bằng Docker Compose.",
+      "projects.kpi.gh": "Xem trên GitHub",
+      "projects.eventify.tag": "Dự án nhóm",
+      "projects.eventify.title": "Eventify Platform",
+      "projects.eventify.desc":
+        "Nhóm 4 người, mình là nhóm trưởng, làm theo Agile/Scrum với Jira và pull request trên GitHub. React và Laravel (Blade): đăng nhập Google kèm phân quyền, trạng thái sự kiện (Draft, Published, Cancelled), đánh giá bằng bình luận và số sao, cùng thông báo trạng thái đăng ký.",
+      "projects.eventify.fe": "Frontend trên GitHub",
+      "projects.eventify.be": "Backend trên GitHub",
 
       "projects.pinned.title": "Dự án đang ghim",
       "projects.pinned.sub":
@@ -171,7 +179,7 @@
       "hero.h1": "Hi, I'm",
       "hero.role": "Fullstack Developer Intern",
       "hero.desc":
-        "IT student at Passerelles Numériques Vietnam who enjoys turning ideas into real web applications. Curious about new technologies and always ready to learn from teammates and real projects.",
+        "Third-year software engineering student at Passerelles Numériques Vietnam. I build Fullstack, from interface to database, including an internship with Next.js, FastAPI, PostgreSQL, and Docker Compose.",
       "hero.cv": "Download CV",
       "hero.cv_alert":
         "Thanks for your interest! A CV link can be added later — for now, reach out via email or the contact form below.",
@@ -179,18 +187,19 @@
       "hero.scroll": "Scroll",
       "hero.id_aria": "Developer ID card — drag to swing, click to flip",
       "hero.id_hint": "Drag to swing · Click to flip",
-      "badge.front": "Frontend & Backend",
+      "badge.front": "Fullstack Developer",
       "badge.student": "IT Student",
-      "stats.tech": "Tech Stack",
-      "stats.projects": "GitHub Projects",
+      "stats.projects": "Web projects",
+      "stats.intern": "Fullstack internship",
+      "stats.team": "Team members led",
       "stats.certs": "Google AI Certs",
-      "stats.role": "Intern Ready",
 
       "journey.title": "Experience & Education",
       "journey.exp.badge": "Experience",
       "journey.edu.badge": "Education",
       "journey.exp.title": "Fullstack Developer Intern — GetCloudGate (Security Zone)",
-      "journey.exp.desc": "Built Project & KPI Management System using Next.js, React, TypeScript, FastAPI, PostgreSQL, and Docker Compose.",
+      "journey.exp.desc":
+        "Project & KPI Management System: built the Overview tab of the project detail page with Next.js, React, and TypeScript; wrote KPI calculation logic and a personal dashboard per member; connected FastAPI with PostgreSQL; and fixed bugs. The environment runs with Docker Compose.",
       "journey.vti.title": "Java Web Full-stack Developer Program — VTI Academy",
       "journey.vti.desc": "Learning Java Core, Spring Boot, REST APIs, MySQL, ReactJS, Git, and Agile/Scrum with AI-assisted workflows.",
       "journey.pnv.title": "Diploma in Software Engineering — Passerelles Numériques Vietnam",
@@ -198,11 +207,11 @@
 
       "about.tag": "01",
       "about.title": "About me",
-      "about.lead": "My Journey to becoming a Fullstack Developer",
+      "about.lead": "Fullstack from interface to database",
       "about.p1":
-        "I am a 2nd-year student at Passerelles Numériques Vietnam (PNV). Driven by a passion for building web applications, I strive to bridge the gap between intuitive UI and robust server-side logic. My goal is to develop technology solutions that provide real value to users.",
+        "I am a third-year student at Passerelles Numériques Vietnam (Diploma in Software Engineering, Sep 2024 – Oct 2027), and I am studying the Java Web Full-stack program at VTI Academy. I led a team of 4, and I am learning Java and Spring Boot.",
       "about.li1": "Frontend: Next.js, React, TypeScript, JavaScript, HTML5, and CSS3.",
-      "about.li2": "Backend & Database: Python (FastAPI), Node.js, PHP (Laravel), Java, PostgreSQL, and MySQL.",
+      "about.li2": "From backend to database: FastAPI, PostgreSQL, PHP (Laravel), and MySQL. Java and Spring Boot are still being learned; Node.js is basic.",
       "about.li3": "Tools & Workflow: Docker Compose, Git, GitHub, Jira, and Agile/Scrum.",
 
       "info.location": "Location",
@@ -211,11 +220,13 @@
       "info.org": "Organization",
       "info.status": "Status",
       "info.availability": "Availability",
+      "about.li3_status": "Ready for Internship",
 
       "skills.tag": "02",
       "skills.title": "Skills",
       "skills.lead": "Switch folder tabs on the right to view technical and soft skills.",
       "skills.sheet_title": "Core Technologies & Skills",
+      "skills.soft_sheet_title": "Soft Skills & Collaboration",
       "skills.pola_caption": "Da Nang, Vietnam · 2026",
       "skills.pola_note": "← that's me\nbuilding web apps",
       "skills.tab.tech": "Technical",
@@ -234,15 +245,20 @@
       "projects.tag": "03",
       "projects.title": "Projects",
       "projects.lead":
-        "A few projects I want to highlight first; below that, more of my work on GitHub.",
+        "The featured internship and team projects come first, with more repositories on GitHub below.",
       "projects.github_source_note":
         "Descriptions and language labels on each card follow that repository on GitHub.",
-      "projects.featured.tag": "Featured",
-      "projects.featured.title": "Portfolio — this site",
-      "projects.featured.desc":
-        "A one-page portfolio: responsive, English and Vietnamese, subtle motion, and a custom cursor. The project list below stays in step with my GitHub.",
-      "projects.featured.gh": "My GitHub",
-      "projects.featured.contact": "Contact",
+      "projects.kpi.tag": "Fullstack internship",
+      "projects.kpi.title": "Project & KPI Management System",
+      "projects.kpi.desc":
+        "Fullstack internship at GetCloudGate (Security Zone), Jun–Aug 2026. I built the Overview tab of the project detail page (Next.js, React, TypeScript), wrote KPI calculation logic, built a personal dashboard per member, connected FastAPI with PostgreSQL, and fixed bugs. The system runs with Docker Compose.",
+      "projects.kpi.gh": "View on GitHub",
+      "projects.eventify.tag": "Team project",
+      "projects.eventify.title": "Eventify Platform",
+      "projects.eventify.desc":
+        "Team of 4; I was the team leader, working with Agile/Scrum, Jira, and GitHub pull requests. React and Laravel (Blade): Google login with roles, event status (Draft, Published, Cancelled), a review system with comments and star ratings, and registration status notifications.",
+      "projects.eventify.fe": "Frontend on GitHub",
+      "projects.eventify.be": "Backend on GitHub",
 
       "projects.pinned.title": "Pinned projects",
       "projects.pinned.sub":

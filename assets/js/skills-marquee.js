@@ -8,6 +8,19 @@
   const panelTechnical = document.getElementById("panel-technical");
   const panelSoft = document.getElementById("panel-soft");
 
+  const sheetTitle = document.querySelector(".sheet-title");
+  const sheetTools = document.querySelector(".sheet-tools");
+  const dossierTags = document.querySelector(".dossier-tags");
+
+  function syncSheetHeading(isTech) {
+    if (!sheetTitle) return;
+    const key = isTech ? "skills.sheet_title" : "skills.soft_sheet_title";
+    sheetTitle.setAttribute("data-i18n", key);
+    if (typeof PortfolioI18n !== "undefined" && PortfolioI18n.t) {
+      sheetTitle.textContent = PortfolioI18n.t(key);
+    }
+  }
+
   function activateSkillTab(panel) {
     if (!skillToggle || !tabTechnical || !tabSoft || !panelTechnical || !panelSoft) return;
     const isTech = panel === "technical";
@@ -18,6 +31,9 @@
     tabSoft.setAttribute("aria-selected", String(!isTech));
     panelTechnical.hidden = !isTech;
     panelSoft.hidden = isTech;
+    if (sheetTools) sheetTools.hidden = !isTech;
+    if (dossierTags) dossierTags.hidden = !isTech;
+    syncSheetHeading(isTech);
   }
 
   document.querySelectorAll(".skill-toggle-btn").forEach((btn) => {

@@ -138,6 +138,27 @@
   gap: 1.5rem;
 }
 
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 1.5rem;
+}
+
+.featured-grid > .bento-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.featured-grid .bento-actions {
+  margin-top: auto;
+}
+
+.featured-grid .bento-actions .btn {
+  padding: 0.65rem 1.05rem;
+  font-size: 0.86rem;
+}
+
 .bento-card {
   position: relative;
   padding: clamp(1.35rem, 3vw, 2rem);
@@ -233,13 +254,13 @@
 
 @media (min-width: 1000px) {
   .bento-repo-grid--pinned {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (min-width: 900px) {
   .bento-repo-grid:not(.bento-repo-grid--pinned) {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
@@ -295,7 +316,6 @@
 }
 
 .repo-card-desc {
-  flex: 1;
   font-size: 0.82rem;
   color: var(--text-muted);
   line-height: 1.45;
@@ -303,10 +323,11 @@
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.75rem;
 }
 
 .repo-lang-row {
+  margin-top: auto;
   font-size: 0.7rem;
   line-height: 1.45;
   margin-bottom: 0.65rem;

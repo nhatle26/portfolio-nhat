@@ -3,10 +3,8 @@ const path = require('path');
 
 const GITHUB_USER = 'nhatle26';
 const DEFAULT_PINNED_REPOS = [
-    { owner: 'VIP-lacland', repo: 'library-management-system' },
-    { owner: 'nhatle26', repo: 'Project-BasicWebsite' },
     { owner: 'nhatle26', repo: 'FoodHUB' },
-    { owner: 'nhatle26', repo: 'PHP-project' }
+    { owner: 'VIP-lacland', repo: 'library-management-system' }
 ];
 
 function getPinnedReposFromHtml() {
