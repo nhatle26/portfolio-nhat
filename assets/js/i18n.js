@@ -5,9 +5,10 @@
 
   const MESSAGES = {
     vi: {
-      "nav.about": "Giới thiệu",
+      "nav.about": "Hồ sơ",
       "nav.skills": "Kỹ năng",
       "nav.projects": "Dự án",
+      "nav.journey": "Hành trình",
       "nav.certificates": "Chứng chỉ",
       "nav.contact": "Liên hệ",
       "lang.name_en": "English",
@@ -16,8 +17,8 @@
       "nav.menu.open": "Mở menu",
       "nav.menu.close": "Đóng menu",
 
-      "hero.kicker": "Hello, world",
-      "hero.h1": "Xin chào, tôi là",
+      "hero.kicker": "FILE 001 / DANH TÍNH — LẬP TRÌNH VIÊN FULLSTACK",
+      "hero.h1": "XIN CHÀO, TÔI LÀ",
       "hero.role": "Fullstack Developer Intern · PNV",
       "hero.desc":
         "Sinh viên năm 3 ngành Kỹ thuật phần mềm tại Passerelles Numériques Vietnam. Mình làm Fullstack từ giao diện đến cơ sở dữ liệu, gồm kỳ thực tập với Next.js, FastAPI, PostgreSQL và Docker Compose.",
@@ -34,6 +35,9 @@
       "stats.team": "Thành viên đã dẫn dắt",
       "stats.certs": "Chứng chỉ Google AI",
 
+      "journey.kick": "FILE 004 / KINH NGHIỆM & CHỨNG CHỈ",
+      "journey.h2": "MỖI CHẶNG ĐƯỜNG<br>ĐỀU CÓ <em>câu chuyện.</em>",
+      "journey.lead": "Kinh nghiệm thực tập, đào tạo kỹ thuật phần mềm và các chứng chỉ Google AI.",
       "journey.title": "Kinh nghiệm & Học vấn",
       "journey.exp.badge": "Kinh nghiệm",
       "journey.edu.badge": "Học vấn",
@@ -46,13 +50,16 @@
       "journey.pnv.desc": "Đào tạo lập trình toàn thời gian tại Đà Nẵng, rèn luyện kỹ năng làm việc nhóm và dự án web thực tế.",
 
       "about.tag": "01",
-      "about.title": "Về tôi",
+      "about.kick": "FILE 002 / GIỚI THIỆU — HỒ SƠ CÁ NHÂN",
+      "about.h2": "CON NGƯỜI<br><em>phía sau</em> DÒNG CODE.",
+      "about.title": "Lê Minh Nhật",
+      "dossier.tab.bio": "Tiểu sử",
       "about.lead": "Fullstack từ giao diện đến cơ sở dữ liệu",
       "about.p1":
-        "Tôi là sinh viên năm 3 tại Passerelles Numériques Vietnam (bằng Cao đẳng Kỹ thuật phần mềm, 09/2024 – 10/2027) và đang học chương trình Java Web Full-stack tại VTI Academy. Tôi đã dẫn dắt nhóm 4 người, và đang học Java cùng Spring Boot.",
-      "about.li1": "Frontend: Next.js, React, TypeScript, JavaScript, HTML5 & CSS3.",
-      "about.li2": "Từ backend đến database: FastAPI, PostgreSQL, PHP (Laravel) và MySQL. Java và Spring Boot đang được học; Node.js ở mức cơ bản.",
-      "about.li3": "Công cụ & Quy trình: Docker Compose, Git, GitHub, Jira và Agile/Scrum.",
+        "Tôi là sinh viên năm 3 ngành Kỹ thuật phần mềm tại Passerelles Numériques Vietnam (09/2024 – 10/2027), tập trung phát triển sản phẩm web hoàn chỉnh từ giao diện người dùng đến kiến trúc API và cơ sở dữ liệu.",
+      "about.li1": "Đào tạo: Cao đẳng Kỹ thuật phần mềm tại PNV và chương trình Java Web Full-stack tại VTI Academy.",
+      "about.li2": "Thực tập thực tế: Đã tham gia kỳ thực tập Fullstack tại GetCloudGate (06–08/2026), trực tiếp xây dựng dashboard và API.",
+      "about.li3": "Làm việc nhóm: Từng làm nhóm trưởng team 4 người, quen quy trình Agile/Scrum, quản lý task và review code.",
 
       "info.location": "Vị trí",
       "info.email": "Email",
@@ -71,6 +78,9 @@
       "skills.pola_note": "← đây là mình\nlập trình & xây dựng web",
       "skills.tab.tech": "Kỹ thuật",
       "skills.tab.soft": "Kỹ năng mềm",
+      "skills.grp.backend": "Backend & Cơ sở dữ liệu",
+      "skills.grp.tools": "Công cụ & Quy trình",
+      "skills.grp.learning": "Đang học / Cơ bản",
       "skills.aria": "Phân loại kỹ năng",
 
       "soft.comm": "Giao tiếp",
@@ -83,22 +93,41 @@
       "soft.lead": "Lãnh đạo",
 
       "projects.tag": "03",
+      "projects.kick": "FILE 003 / DỰ ÁN NỔI BẬT",
+      "projects.h2": "KHO LƯU TRỮ<br><em>dự án.</em>",
       "projects.title": "Dự án",
       "projects.lead":
-        "Dự án thực tập và dự án nhóm được đưa lên trước; bên dưới là thêm các repository trên GitHub.",
+        "04 hồ sơ dự án — rút từng folder để xem ảnh, chi tiết và mã nguồn GitHub.",
       "projects.github_source_note":
         "Mô tả và phần ngôn ngữ trên thẻ theo thông tin từng repository trên GitHub.",
       "projects.kpi.tag": "Thực tập Fullstack",
+      "projects.kpi.brief": "Quản lý dự án, tính KPI & dashboard thành viên tại GetCloudGate.",
       "projects.kpi.title": "Project & KPI Management System",
       "projects.kpi.desc":
         "Kỳ thực tập Fullstack tại GetCloudGate (Security Zone), 06–08/2026. Mình xây tab Overview trên trang chi tiết dự án (Next.js, React, TypeScript), viết logic tính KPI, làm dashboard cá nhân cho từng thành viên, kết nối FastAPI với PostgreSQL và sửa lỗi. Hệ thống chạy bằng Docker Compose.",
       "projects.kpi.gh": "Xem trên GitHub",
       "projects.eventify.tag": "Dự án nhóm",
+      "projects.eventify.brief": "Nền tảng tổ chức sự kiện, phân quyền, đánh giá & thông báo.",
       "projects.eventify.title": "Eventify Platform",
       "projects.eventify.desc":
         "Nhóm 4 người, mình là nhóm trưởng, làm theo Agile/Scrum với Jira và pull request trên GitHub. React và Laravel (Blade): đăng nhập Google kèm phân quyền, trạng thái sự kiện (Draft, Published, Cancelled), đánh giá bằng bình luận và số sao, cùng thông báo trạng thái đăng ký.",
       "projects.eventify.fe": "Frontend trên GitHub",
       "projects.eventify.be": "Backend trên GitHub",
+      "projects.foodhub.tag": "Web Laravel",
+      "projects.foodhub.brief": "Website đặt món đa cửa hàng với 3 vai trò Admin, Vendor & Customer.",
+      "projects.foodhub.title": "FoodHUB",
+      "projects.chess3d.tag": "Cờ vua 3D & AI",
+      "projects.chess3d.brief": "Cờ vua 2D/3D tích hợp Stockfish 17, Minimax AI & phân tích ván đấu.",
+      "projects.chess3d.title": "Chess3D Engine",
+      "projects.chess3d.desc":
+        "Nền tảng cờ vua 2D/3D (Next.js, TypeScript, react-three-fiber) kết hợp FastAPI và PostgreSQL. Tích hợp Stockfish 17, Minimax tự cài đặt (Alpha-Beta pruning), xác thực Argon2 + JWT, lưu ván đấu, xem lại nước đi, xuất PGN và phân tích Stockfish Game Review.",
+      "projects.chess3d.live": "Xem bản Demo",
+      "projects.meta.role": "Vai trò",
+      "projects.meta.stack": "Công nghệ",
+      "projects.meta.year": "Năm",
+      "projects.role.intern": "Thực tập sinh Fullstack",
+      "projects.role.lead": "Nhóm trưởng (4 người)",
+      "projects.role.fullstack": "Lập trình Fullstack",
 
       "projects.pinned.title": "Dự án đang ghim",
       "projects.pinned.sub":
@@ -135,6 +164,9 @@
         "Nền tảng kiến thức về trí tuệ nhân tạo, kỹ thuật viết prompt hiệu quả và ứng dụng AI có trách nhiệm trong công việc.",
 
       "contact.tag": "05",
+      "contact.kick": "FILE 005 / LIÊN HỆ",
+      "contact.h2": "BẠN ĐANG CÓ<br>Ý TƯỞNG?",
+      "contact.scr": "Cùng biến nó thành hiện thực.",
       "contact.title": "Liên hệ",
       "contact.lead":
         "Cứ nhắn qua form hoặc các kênh bên cạnh — mình sẽ phản hồi qua email.",
@@ -150,6 +182,12 @@
       "form.success": "Đã gửi! Mình sẽ phản hồi sớm nhất có thể.",
       "form.error": "Gửi không thành công. Thử lại hoặc gửi email trực tiếp.",
 
+      "footer.tag": "Thực tập sinh Fullstack — Đà Nẵng, Việt Nam",
+      "footer.socials": "MẠNG XÃ HỘI",
+      "footer.nav": "ĐIỀU HƯỚNG",
+      "footer.tag": "Fullstack Developer Intern — Da Nang, Vietnam",
+      "footer.socials": "SOCIALS",
+      "footer.nav": "NAVIGATION",
       "footer.text": "© 2026 Le Minh Nhat · HTML, CSS & JS",
 
       "github.loading": "Đang tải danh sách repo…",
@@ -167,6 +205,7 @@
       "nav.about": "About",
       "nav.skills": "Skills",
       "nav.projects": "Projects",
+      "nav.journey": "Journey",
       "nav.certificates": "Certificates",
       "nav.contact": "Contact",
       "lang.name_en": "English",
@@ -175,8 +214,8 @@
       "nav.menu.open": "Open menu",
       "nav.menu.close": "Close menu",
 
-      "hero.kicker": "Hello, world",
-      "hero.h1": "Hi, I'm",
+      "hero.kicker": "FILE 001 / IDENTITY — FULLSTACK DEVELOPER",
+      "hero.h1": "HELLO, I'M",
       "hero.role": "Fullstack Developer Intern",
       "hero.desc":
         "Third-year software engineering student at Passerelles Numériques Vietnam. I build Fullstack, from interface to database, including an internship with Next.js, FastAPI, PostgreSQL, and Docker Compose.",
@@ -194,6 +233,9 @@
       "stats.team": "Team members led",
       "stats.certs": "Google AI Certs",
 
+      "journey.kick": "FILE 004 / EXPERIENCE & CREDENTIALS",
+      "journey.h2": "EVERY STEP<br>HAS A <em>story.</em>",
+      "journey.lead": "Internship experience, software engineering education, and Google AI certifications.",
       "journey.title": "Experience & Education",
       "journey.exp.badge": "Experience",
       "journey.edu.badge": "Education",
@@ -206,13 +248,16 @@
       "journey.pnv.desc": "Da Nang College — Full-time software engineering training, teamwork, and real-world web projects.",
 
       "about.tag": "01",
-      "about.title": "About me",
+      "about.kick": "FILE 002 / ABOUT — PERSONAL DOSSIER",
+      "about.h2": "THE PERSON<br><em>behind</em> THE WORK.",
+      "about.title": "Le Minh Nhat",
+      "dossier.tab.bio": "Biography",
       "about.lead": "Fullstack from interface to database",
       "about.p1":
-        "I am a third-year student at Passerelles Numériques Vietnam (Diploma in Software Engineering, Sep 2024 – Oct 2027), and I am studying the Java Web Full-stack program at VTI Academy. I led a team of 4, and I am learning Java and Spring Boot.",
-      "about.li1": "Frontend: Next.js, React, TypeScript, JavaScript, HTML5, and CSS3.",
-      "about.li2": "From backend to database: FastAPI, PostgreSQL, PHP (Laravel), and MySQL. Java and Spring Boot are still being learned; Node.js is basic.",
-      "about.li3": "Tools & Workflow: Docker Compose, Git, GitHub, Jira, and Agile/Scrum.",
+        "I am a third-year Software Engineering student at Passerelles Numériques Vietnam (Sep 2024 – Oct 2027), focused on building complete web products from user interface to API architecture and databases.",
+      "about.li1": "Education: Software Engineering Diploma at PNV and Java Web Full-stack program at VTI Academy.",
+      "about.li2": "Industry experience: Completed a Fullstack internship at GetCloudGate (Jun–Aug 2026), shipping dashboards and backend APIs.",
+      "about.li3": "Teamwork: Led a 4-member project team with Agile/Scrum workflows, sprint planning, and code reviews.",
 
       "info.location": "Location",
       "info.email": "Email",
@@ -231,6 +276,9 @@
       "skills.pola_note": "← that's me\nbuilding web apps",
       "skills.tab.tech": "Technical",
       "skills.tab.soft": "Soft skills",
+      "skills.grp.backend": "Backend & Database",
+      "skills.grp.tools": "Tools & Workflow",
+      "skills.grp.learning": "Learning / Basic",
       "skills.aria": "Skill category",
 
       "soft.comm": "Communication",
@@ -243,22 +291,41 @@
       "soft.lead": "Leadership",
 
       "projects.tag": "03",
+      "projects.kick": "FILE 003 / SELECTED WORKS",
+      "projects.h2": "THE PROJECT<br><em>archive.</em>",
       "projects.title": "Projects",
       "projects.lead":
-        "The featured internship and team projects come first, with more repositories on GitHub below.",
+        "04 project files — select a folder to inspect details and GitHub repositories.",
       "projects.github_source_note":
         "Descriptions and language labels on each card follow that repository on GitHub.",
       "projects.kpi.tag": "Fullstack internship",
+      "projects.kpi.brief": "Project tracking, KPI calculation & member dashboards at GetCloudGate.",
       "projects.kpi.title": "Project & KPI Management System",
       "projects.kpi.desc":
         "Fullstack internship at GetCloudGate (Security Zone), Jun–Aug 2026. I built the Overview tab of the project detail page (Next.js, React, TypeScript), wrote KPI calculation logic, built a personal dashboard per member, connected FastAPI with PostgreSQL, and fixed bugs. The system runs with Docker Compose.",
       "projects.kpi.gh": "View on GitHub",
       "projects.eventify.tag": "Team project",
+      "projects.eventify.brief": "Event management platform with Google auth, reviews & notifications.",
       "projects.eventify.title": "Eventify Platform",
       "projects.eventify.desc":
         "Team of 4; I was the team leader, working with Agile/Scrum, Jira, and GitHub pull requests. React and Laravel (Blade): Google login with roles, event status (Draft, Published, Cancelled), a review system with comments and star ratings, and registration status notifications.",
       "projects.eventify.fe": "Frontend on GitHub",
       "projects.eventify.be": "Backend on GitHub",
+      "projects.foodhub.tag": "Laravel Web App",
+      "projects.foodhub.brief": "Multi-vendor food ordering website with Admin, Vendor & Customer roles.",
+      "projects.foodhub.title": "FoodHUB",
+      "projects.chess3d.tag": "3D Chess & AI",
+      "projects.chess3d.brief": "2D/3D chess app with Stockfish 17, Minimax AI & Game Review.",
+      "projects.chess3d.title": "Chess3D Engine",
+      "projects.chess3d.desc":
+        "2D/3D chess web app (Next.js, TypeScript, react-three-fiber) powered by FastAPI and PostgreSQL. Features Stockfish 17, custom Minimax (Alpha-Beta pruning) AI, Argon2 + JWT auth, game history & move replay, PGN export, and Stockfish Game Review.",
+      "projects.chess3d.live": "Live Demo",
+      "projects.meta.role": "Role",
+      "projects.meta.stack": "Stack",
+      "projects.meta.year": "Year",
+      "projects.role.intern": "Fullstack Intern",
+      "projects.role.lead": "Team Leader (4)",
+      "projects.role.fullstack": "Fullstack Developer",
 
       "projects.pinned.title": "Pinned projects",
       "projects.pinned.sub":
@@ -295,6 +362,9 @@
         "Foundational training in generative AI, effective prompting techniques, and responsible AI usage in daily work.",
 
       "contact.tag": "05",
+      "contact.kick": "FILE 005 / CONTACT",
+      "contact.h2": "YOU’VE GOT<br>AN IDEA?",
+      "contact.scr": "Let’s make it real.",
       "contact.title": "Contact",
       "contact.lead":
         "Use the form or the links beside it — I’ll reply by email.",
@@ -310,6 +380,12 @@
       "form.success": "Sent! I’ll get back to you as soon as I can.",
       "form.error": "Something went wrong. Try again or email me directly.",
 
+      "footer.tag": "Thực tập sinh Fullstack — Đà Nẵng, Việt Nam",
+      "footer.socials": "MẠNG XÃ HỘI",
+      "footer.nav": "ĐIỀU HƯỚNG",
+      "footer.tag": "Fullstack Developer Intern — Da Nang, Vietnam",
+      "footer.socials": "SOCIALS",
+      "footer.nav": "NAVIGATION",
       "footer.text": "© 2026 Le Minh Nhat · HTML, CSS & JS",
 
       "github.loading": "Loading repositories…",
@@ -347,32 +423,14 @@
     return table[key] !== undefined ? table[key] : MESSAGES.en[key] || MESSAGES.vi[key] || key;
   }
 
-  function syncLangDropdown(activeLang) {
-    const wrap = document.getElementById("langDropdown");
-    const trigger = document.getElementById("langDropdownTrigger");
-    const panel = document.getElementById("langDropdownPanel");
-    const flagEl = document.getElementById("langCurrentFlag");
-    const labelEl = document.getElementById("langCurrentLabel");
-    const table = MESSAGES[activeLang] || MESSAGES.en;
-
-    if (flagEl) flagEl.textContent = activeLang === "vi" ? "🇻🇳" : "🇬🇧";
-    if (labelEl) {
-      labelEl.textContent =
-        activeLang === "vi" ? table["lang.name_vi"] : table["lang.name_en"];
+  function syncLangSwitch(activeLang) {
+    const input = document.getElementById("langSwitchInput");
+    if (input) {
+      input.checked = activeLang === "vi";
     }
-
-    document.querySelectorAll(".lang-dropdown-item").forEach(function (btn) {
-      const d = btn.getAttribute("data-lang");
-      btn.classList.toggle("is-active", d === activeLang);
+    document.querySelectorAll(".lang-switch-code").forEach(function (el) {
+      el.classList.toggle("is-active", el.getAttribute("data-lang") === activeLang);
     });
-
-    if (wrap) wrap.classList.remove("is-open");
-    if (panel) {
-      panel.hidden = true;
-    }
-    if (trigger) {
-      trigger.setAttribute("aria-expanded", "false");
-    }
   }
 
   function apply(lang) {
@@ -406,7 +464,7 @@
 
     document.dispatchEvent(new CustomEvent("localechange", { detail: { lang: lang } }));
 
-    syncLangDropdown(lang);
+    syncLangSwitch(lang);
   }
 
   function initLocale() {

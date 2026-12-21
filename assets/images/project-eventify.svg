@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="bgEv" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b101b"/>
+      <stop offset="100%" stop-color="#141c30"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" rx="14" fill="url(#bgEv)"/>
+  <path d="M0 60H640M0 120H640M0 180H640M0 240H640M0 300H640M128 0V360M256 0V360M384 0V360M512 0V360" stroke="#3b82f6" stroke-opacity="0.06"/>
+  <!-- Browser Frame -->
+  <rect x="24" y="22" width="592" height="316" rx="12" fill="#0f1524" stroke="#3b82f6" stroke-opacity="0.25"/>
+  <rect x="24" y="22" width="592" height="36" rx="12" fill="#151d31"/>
+  <circle cx="46" cy="40" r="5" fill="#ef4444" fill-opacity="0.8"/>
+  <circle cx="64" cy="40" r="5" fill="#f59e0b" fill-opacity="0.8"/>
+  <circle cx="82" cy="40" r="5" fill="#22c55e" fill-opacity="0.8"/>
+  <rect x="112" y="33" width="190" height="14" rx="7" fill="#1e293b"/>
+  <text x="124" y="43" fill="#94a3b8" font-family="monospace" font-size="9">eventify / dashboard</text>
+  <rect x="514" y="31" width="84" height="18" rx="9" fill="#3b82f6" fill-opacity="0.2" stroke="#3b82f6" stroke-opacity="0.4"/>
+  <text x="526" y="43" fill="#93c5fd" font-family="monospace" font-size="8.5">Google Auth</text>
+
+  <!-- Event Cards Row -->
+  <rect x="44" y="76" width="174" height="122" rx="10" fill="#141c2f" stroke="#22c55e" stroke-opacity="0.35"/>
+  <rect x="58" y="90" width="66" height="18" rx="9" fill="#22c55e" fill-opacity="0.16"/>
+  <text x="68" y="102" fill="#4ade80" font-family="monospace" font-size="8.5">PUBLISHED</text>
+  <text x="58" y="130" fill="#f8fafc" font-family="sans-serif" font-size="12" font-weight="700">Tech Summit 2026</text>
+  <text x="58" y="148" fill="#94a3b8" font-family="sans-serif" font-size="9.5">Da Nang · 120 seats</text>
+  <rect x="58" y="164" width="90" height="18" rx="6" fill="#f97316"/>
+  <text x="72" y="176" fill="#09090b" font-family="sans-serif" font-size="9" font-weight="700">Registered ✓</text>
+
+  <rect x="233" y="76" width="174" height="122" rx="10" fill="#141c2f" stroke="#f59e0b" stroke-opacity="0.3"/>
+  <rect x="247" y="90" width="48" height="18" rx="9" fill="#f59e0b" fill-opacity="0.16"/>
+  <text x="256" y="102" fill="#fbbf24" font-family="monospace" font-size="8.5">DRAFT</text>
+  <text x="247" y="130" fill="#f8fafc" font-family="sans-serif" font-size="12" font-weight="700">Laravel Workshop</text>
+  <text x="247" y="148" fill="#94a3b8" font-family="sans-serif" font-size="9.5">Team of 4 · Agile</text>
+  <rect x="247" y="164" width="76" height="18" rx="6" fill="#1e293b"/>
+  <text x="260" y="176" fill="#cbd5e1" font-family="sans-serif" font-size="9">Edit Event</text>
+
+  <rect x="422" y="76" width="174" height="122" rx="10" fill="#141c2f" stroke="#ef4444" stroke-opacity="0.28"/>
+  <rect x="436" y="90" width="68" height="18" rx="9" fill="#ef4444" fill-opacity="0.16"/>
+  <text x="444" y="102" fill="#f87171" font-family="monospace" font-size="8.5">CANCELLED</text>
+  <text x="436" y="130" fill="#f8fafc" font-family="sans-serif" font-size="12" font-weight="700">UI Design Meetup</text>
+  <text x="436" y="148" fill="#94a3b8" font-family="sans-serif" font-size="9.5">Status notification</text>
+  <rect x="436" y="164" width="90" height="18" rx="6" fill="#1e293b"/>
+  <text x="448" y="176" fill="#94a3b8" font-family="sans-serif" font-size="9">Notify Users</text>
+
+  <!-- Reviews & Star Ratings Panel -->
+  <rect x="44" y="214" width="552" height="106" rx="10" fill="#141c2f" stroke="#3b82f6" stroke-opacity="0.22"/>
+  <text x="62" y="238" fill="#e2e8f0" font-family="sans-serif" font-size="12" font-weight="600">Event Reviews &amp; Notifications</text>
+  <text x="514" y="238" fill="#fbbf24" font-family="sans-serif" font-size="12">★★★★★ 4.9</text>
+  <rect x="62" y="254" width="250" height="48" rx="8" fill="#0f1524" stroke="#3b82f6" stroke-opacity="0.15"/>
+  <text x="74" y="274" fill="#cbd5e1" font-family="sans-serif" font-size="10">“Smooth registration &amp; instant alerts!”</text>
+  <text x="74" y="290" fill="#60a5fa" font-family="monospace" font-size="8.5">React + Laravel Blade</text>
+  <rect x="328" y="254" width="250" height="48" rx="8" fill="#0f1524" stroke="#f97316" stroke-opacity="0.2"/>
+  <text x="340" y="274" fill="#cbd5e1" font-family="sans-serif" font-size="10">Role-based access &amp; Jira PR flow</text>
+  <text x="340" y="290" fill="#fdba74" font-family="monospace" font-size="8.5">Team Lead · 4 Members</text>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="bgFh" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b101b"/>
+      <stop offset="100%" stop-color="#151d30"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" rx="14" fill="url(#bgFh)"/>
+  <rect x="24" y="22" width="592" height="316" rx="12" fill="#0f1524" stroke="#3b82f6" stroke-opacity="0.25"/>
+  <rect x="24" y="22" width="592" height="36" rx="12" fill="#151d31"/>
+  <circle cx="46" cy="40" r="5" fill="#ef4444" fill-opacity="0.8"/>
+  <circle cx="64" cy="40" r="5" fill="#f59e0b" fill-opacity="0.8"/>
+  <circle cx="82" cy="40" r="5" fill="#22c55e" fill-opacity="0.8"/>
+  <rect x="112" y="33" width="180" height="14" rx="7" fill="#1e293b"/>
+  <text x="124" y="43" fill="#94a3b8" font-family="monospace" font-size="9">foodhub.local / marketplace</text>
+  <rect x="488" y="31" width="110" height="18" rx="9" fill="#f97316" fill-opacity="0.18" stroke="#f97316" stroke-opacity="0.4"/>
+  <text x="502" y="43" fill="#fdba74" font-family="monospace" font-size="8.5">Laravel Breeze</text>
+
+  <!-- Role Pills -->
+  <rect x="44" y="74" width="90" height="24" rx="12" fill="#f97316"/>
+  <text x="64" y="90" fill="#09090b" font-family="sans-serif" font-size="10" font-weight="700">Customer</text>
+  <rect x="144" y="74" width="84" height="24" rx="12" fill="#1e293b" stroke="#3b82f6" stroke-opacity="0.3"/>
+  <text x="166" y="90" fill="#93c5fd" font-family="sans-serif" font-size="10" font-weight="600">Vendor</text>
+  <rect x="238" y="74" width="76" height="24" rx="12" fill="#1e293b" stroke="#3b82f6" stroke-opacity="0.3"/>
+  <text x="258" y="90" fill="#cbd5e1" font-family="sans-serif" font-size="10" font-weight="600">Admin</text>
+
+  <!-- Food Store Cards -->
+  <rect x="44" y="114" width="174" height="198" rx="10" fill="#141c2f" stroke="#3b82f6" stroke-opacity="0.22"/>
+  <rect x="56" y="126" width="150" height="82" rx="8" fill="#1e293b"/>
+  <circle cx="131" cy="167" r="24" fill="#f97316" fill-opacity="0.2" stroke="#f97316" stroke-opacity="0.5"/>
+  <text x="115" y="172" fill="#fdba74" font-family="sans-serif" font-size="12" font-weight="700">PHO</text>
+  <text x="56" y="228" fill="#f8fafc" font-family="sans-serif" font-size="12" font-weight="700">Saigon Kitchen</text>
+  <text x="56" y="246" fill="#94a3b8" font-family="sans-serif" font-size="9.5">Multi-vendor · Blade UI</text>
+  <rect x="56" y="268" width="150" height="28" rx="7" fill="#f97316"/>
+  <text x="98" y="286" fill="#09090b" font-family="sans-serif" font-size="10" font-weight="700">Order Now</text>
+
+  <rect x="233" y="114" width="174" height="198" rx="10" fill="#141c2f" stroke="#3b82f6" stroke-opacity="0.22"/>
+  <rect x="245" y="126" width="150" height="82" rx="8" fill="#1e293b"/>
+  <circle cx="320" cy="167" r="24" fill="#3b82f6" fill-opacity="0.2" stroke="#3b82f6" stroke-opacity="0.5"/>
+  <text x="298" y="172" fill="#93c5fd" font-family="sans-serif" font-size="12" font-weight="700">BANH</text>
+  <text x="245" y="228" fill="#f8fafc" font-family="sans-serif" font-size="12" font-weight="700">Da Nang Bakery</text>
+  <text x="245" y="246" fill="#94a3b8" font-family="sans-serif" font-size="9.5">TailwindCSS · MySQL</text>
+  <rect x="245" y="268" width="150" height="28" rx="7" fill="#1e293b"/>
+  <text x="284" y="286" fill="#e2e8f0" font-family="sans-serif" font-size="10" font-weight="600">View Menu</text>
+
+  <rect x="422" y="114" width="174" height="198" rx="10" fill="#141c2f" stroke="#3b82f6" stroke-opacity="0.22"/>
+  <text x="438" y="142" fill="#e2e8f0" font-family="sans-serif" font-size="11" font-weight="700">Vendor Analytics</text>
+  <text x="438" y="170" fill="#4ade80" font-family="monospace" font-size="18" font-weight="700">128 Orders</text>
+  <rect x="438" y="192" width="142" height="8" rx="4" fill="#1e293b"/>
+  <rect x="438" y="192" width="112" height="8" rx="4" fill="#3b82f6"/>
+  <rect x="438" y="214" width="142" height="8" rx="4" fill="#1e293b"/>
+  <rect x="438" y="214" width="90" height="8" rx="4" fill="#f97316"/>
+  <text x="438" y="264" fill="#94a3b8" font-family="monospace" font-size="9">Laravel 10 · Breeze</text>
+  <text x="438" y="282" fill="#60a5fa" font-family="monospace" font-size="9">3 Role Guards Active</text>
+</svg>

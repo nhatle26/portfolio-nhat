@@ -1,45 +1,64 @@
 (function () {
   "use strict";
 
-  /* Dossier Folder Tabs */
+  /* Dossier Folder Tabs (Bio / Technical / Soft) */
   const skillToggle = document.getElementById("skillToggle");
+  const tabBio = document.getElementById("tab-bio");
   const tabTechnical = document.getElementById("tab-technical");
   const tabSoft = document.getElementById("tab-soft");
+  const panelBio = document.getElementById("panel-bio");
   const panelTechnical = document.getElementById("panel-technical");
   const panelSoft = document.getElementById("panel-soft");
 
   const sheetTitle = document.querySelector(".sheet-title");
+  const sheetCode = document.getElementById("dossierSheetCode");
   const sheetTools = document.querySelector(".sheet-tools");
   const dossierTags = document.querySelector(".dossier-tags");
 
-  function syncSheetHeading(isTech) {
-    if (!sheetTitle) return;
-    const key = isTech ? "skills.sheet_title" : "skills.soft_sheet_title";
-    sheetTitle.setAttribute("data-i18n", key);
-    if (typeof PortfolioI18n !== "undefined" && PortfolioI18n.t) {
-      sheetTitle.textContent = PortfolioI18n.t(key);
+  const TAB_META = {
+    bio: { titleKey: "about.title", code: "SHEET 01 — BIOGRAPHY" },
+    technical: { titleKey: "skills.sheet_title", code: "SHEET 02 — SKILLS" },
+    soft: { titleKey: "skills.soft_sheet_title", code: "SHEET 03 — SOFT SKILLS" },
+  };
+
+  function syncSheetHeading(panel) {
+    const meta = TAB_META[panel] || TAB_META.bio;
+    if (sheetCode) sheetCode.textContent = meta.code;
+    if (sheetTitle) {
+      sheetTitle.setAttribute("data-i18n", meta.titleKey);
+      if (typeof PortfolioI18n !== "undefined" && PortfolioI18n.t) {
+        sheetTitle.textContent = PortfolioI18n.t(meta.titleKey);
+      }
     }
   }
 
   function activateSkillTab(panel) {
     if (!skillToggle || !tabTechnical || !tabSoft || !panelTechnical || !panelSoft) return;
-    const isTech = panel === "technical";
-    skillToggle.dataset.active = isTech ? "technical" : "soft";
-    tabTechnical.classList.toggle("is-active", isTech);
-    tabSoft.classList.toggle("is-active", !isTech);
-    tabTechnical.setAttribute("aria-selected", String(isTech));
-    tabSoft.setAttribute("aria-selected", String(!isTech));
-    panelTechnical.hidden = !isTech;
-    panelSoft.hidden = isTech;
-    if (sheetTools) sheetTools.hidden = !isTech;
-    if (dossierTags) dossierTags.hidden = !isTech;
-    syncSheetHeading(isTech);
+    const active = TAB_META[panel] ? panel : "bio";
+    skillToggle.dataset.active = active;
+
+    [
+      [tabBio, panelBio, "bio"],
+      [tabTechnical, panelTechnical, "technical"],
+      [tabSoft, panelSoft, "soft"],
+    ].forEach(([tab, pnl, key]) => {
+      const on = key === active;
+      if (tab) {
+        tab.classList.toggle("is-active", on);
+        tab.setAttribute("aria-selected", String(on));
+      }
+      if (pnl) pnl.hidden = !on;
+    });
+
+    if (sheetTools) sheetTools.hidden = active !== "technical";
+    if (dossierTags) dossierTags.hidden = active === "soft";
+    syncSheetHeading(active);
   }
 
   document.querySelectorAll(".skill-toggle-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       const p = btn.getAttribute("data-panel");
-      if (p === "technical" || p === "soft") activateSkillTab(p);
+      if (p && TAB_META[p]) activateSkillTab(p);
     });
   });
 

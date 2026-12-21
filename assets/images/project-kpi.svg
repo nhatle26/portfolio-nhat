@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="bgKpi" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b101b"/>
+      <stop offset="100%" stop-color="#131b2e"/>
+    </linearGradient>
+    <linearGradient id="barOrange" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#fb923c"/>
+    </linearGradient>
+    <linearGradient id="barBlue" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#60a5fa"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" rx="14" fill="url(#bgKpi)"/>
+  <!-- Subtle grid -->
+  <path d="M0 60H640M0 120H640M0 180H640M0 240H640M0 300H640M128 0V360M256 0V360M384 0V360M512 0V360" stroke="#3b82f6" stroke-opacity="0.06"/>
+  <!-- App Window Chrome -->
+  <rect x="24" y="22" width="592" height="316" rx="12" fill="#0f1524" stroke="#3b82f6" stroke-opacity="0.25"/>
+  <rect x="24" y="22" width="592" height="36" rx="12" fill="#151d31"/>
+  <circle cx="46" cy="40" r="5" fill="#ef4444" fill-opacity="0.8"/>
+  <circle cx="64" cy="40" r="5" fill="#f59e0b" fill-opacity="0.8"/>
+  <circle cx="82" cy="40" r="5" fill="#22c55e" fill-opacity="0.8"/>
+  <rect x="112" y="33" width="170" height="14" rx="7" fill="#1e293b"/>
+  <text x="124" y="43" fill="#94a3b8" font-family="monospace" font-size="9">pm-new / overview</text>
+  <!-- Sidebar -->
+  <rect x="24" y="58" width="118" height="280" fill="#0c111d"/>
+  <rect x="38" y="76" width="90" height="24" rx="6" fill="#f97316" fill-opacity="0.16" stroke="#f97316" stroke-opacity="0.45"/>
+  <text x="50" y="92" fill="#fdba74" font-family="sans-serif" font-size="10" font-weight="600">Overview</text>
+  <rect x="38" y="110" width="90" height="22" rx="6" fill="#1e293b" fill-opacity="0.5"/>
+  <text x="50" y="125" fill="#94a3b8" font-family="sans-serif" font-size="10">KPI Board</text>
+  <rect x="38" y="140" width="90" height="22" rx="6" fill="#1e293b" fill-opacity="0.5"/>
+  <text x="50" y="155" fill="#94a3b8" font-family="sans-serif" font-size="10">Members</text>
+  <rect x="38" y="294" width="90" height="28" rx="6" fill="#162033" stroke="#3b82f6" stroke-opacity="0.25"/>
+  <text x="48" y="311" fill="#60a5fa" font-family="monospace" font-size="8.5">FastAPI · PG</text>
+  <!-- Main Content: KPI Cards -->
+  <rect x="160" y="76" width="136" height="68" rx="10" fill="#141c2f" stroke="#3b82f6" stroke-opacity="0.24"/>
+  <text x="174" y="96" fill="#94a3b8" font-family="monospace" font-size="9">PROJECT KPI</text>
+  <text x="174" y="122" fill="#f8fafc" font-family="sans-serif" font-size="22" font-weight="700">92.4%</text>
+  <rect x="248" y="106" width="34" height="16" rx="8" fill="#22c55e" fill-opacity="0.18"/>
+  <text x="254" y="117" fill="#4ade80" font-family="monospace" font-size="8.5">+6%</text>
+
+  <rect x="310" y="76" width="136" height="68" rx="10" fill="#141c2f" stroke="#3b82f6" stroke-opacity="0.24"/>
+  <text x="324" y="96" fill="#94a3b8" font-family="monospace" font-size="9">TASKS DONE</text>
+  <text x="324" y="122" fill="#f8fafc" font-family="sans-serif" font-size="22" font-weight="700">48 / 52</text>
+
+  <rect x="460" y="76" width="136" height="68" rx="10" fill="#141c2f" stroke="#f97316" stroke-opacity="0.35"/>
+  <text x="474" y="96" fill="#fdba74" font-family="monospace" font-size="9">DOCKER STACK</text>
+  <text x="474" y="120" fill="#f97316" font-family="monospace" font-size="12" font-weight="700">3 SERVICES UP</text>
+  <!-- Personal Member KPI Bars -->
+  <rect x="160" y="160" width="436" height="160" rx="10" fill="#141c2f" stroke="#3b82f6" stroke-opacity="0.22"/>
+  <text x="178" y="184" fill="#e2e8f0" font-family="sans-serif" font-size="12" font-weight="600">Member Personal Dashboard</text>
+  <rect x="498" y="170" width="80" height="20" rx="6" fill="#1e293b"/>
+  <text x="512" y="183" fill="#cbd5e1" font-family="monospace" font-size="8.5">Sprint 04</text>
+
+  <text x="178" y="216" fill="#cbd5e1" font-family="sans-serif" font-size="10">Overview &amp; API</text>
+  <rect x="290" y="206" width="260" height="10" rx="5" fill="#1e293b"/>
+  <rect x="290" y="206" width="228" height="10" rx="5" fill="url(#barOrange)"/>
+
+  <text x="178" y="248" fill="#cbd5e1" font-family="sans-serif" font-size="10">KPI Logic</text>
+  <rect x="290" y="238" width="260" height="10" rx="5" fill="#1e293b"/>
+  <rect x="290" y="238" width="204" height="10" rx="5" fill="url(#barBlue)"/>
+
+  <text x="178" y="280" fill="#cbd5e1" font-family="sans-serif" font-size="10">PostgreSQL Sync</text>
+  <rect x="290" y="270" width="260" height="10" rx="5" fill="#1e293b"/>
+  <rect x="290" y="270" width="242" height="10" rx="5" fill="url(#barOrange)"/>
+</svg>

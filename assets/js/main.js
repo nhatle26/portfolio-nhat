@@ -18,37 +18,21 @@
     PortfolioI18n.initLocale();
   }
 
-  const langDropdown = document.getElementById("langDropdown");
-  const langDropdownTrigger = document.getElementById("langDropdownTrigger");
-  const langDropdownPanel = document.getElementById("langDropdownPanel");
-  const langDropdownItems = document.querySelectorAll(".lang-dropdown-item");
+  const langSwitchInput = document.getElementById("langSwitchInput");
+  const langSwitchCodes = document.querySelectorAll(".lang-switch-code[data-lang]");
 
-  function setLangDropdownOpen(open) {
-    if (!langDropdown || !langDropdownTrigger || !langDropdownPanel) return;
-    langDropdown.classList.toggle("is-open", open);
-    langDropdownPanel.hidden = !open;
-    langDropdownTrigger.setAttribute("aria-expanded", String(open));
-  }
-
-  if (langDropdownTrigger && langDropdownPanel && typeof PortfolioI18n !== "undefined") {
-    langDropdownTrigger.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const next = !langDropdown.classList.contains("is-open");
-      setLangDropdownOpen(next);
+  if (langSwitchInput && typeof PortfolioI18n !== "undefined") {
+    langSwitchInput.addEventListener("change", () => {
+      PortfolioI18n.apply(langSwitchInput.checked ? "vi" : "en");
     });
 
-    langDropdownItems.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const l = btn.getAttribute("data-lang");
+    langSwitchCodes.forEach((el) => {
+      el.addEventListener("click", () => {
+        const l = el.getAttribute("data-lang");
         if (l === "en" || l === "vi") {
           PortfolioI18n.apply(l);
         }
       });
-    });
-
-    document.addEventListener("click", () => setLangDropdownOpen(false));
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") setLangDropdownOpen(false);
     });
   }
 
@@ -353,6 +337,254 @@
     },
     { passive: true }
   );
+
+  /* Dossier Folder Tabs (Bio / Technical / Soft) */
+  const skillToggle = document.getElementById("skillToggle");
+  if (skillToggle) {
+    const tabBio = document.getElementById("tab-bio");
+    const tabTechnical = document.getElementById("tab-technical");
+    const tabSoft = document.getElementById("tab-soft");
+    const panelBio = document.getElementById("panel-bio");
+    const panelTechnical = document.getElementById("panel-technical");
+    const panelSoft = document.getElementById("panel-soft");
+    const sheetTitle = document.querySelector(".sheet-title");
+    const sheetCode = document.getElementById("dossierSheetCode");
+    const sheetTools = document.querySelector(".sheet-tools");
+    const dossierTags = document.querySelector(".dossier-tags");
+
+    const TAB_META = {
+      bio: { titleKey: "about.title", code: "SHEET 01 — BIOGRAPHY" },
+      technical: { titleKey: "skills.sheet_title", code: "SHEET 02 — SKILLS" },
+      soft: { titleKey: "skills.soft_sheet_title", code: "SHEET 03 — SOFT SKILLS" },
+    };
+
+    const activateSkillTab = (panel) => {
+      const active = TAB_META[panel] ? panel : "bio";
+      skillToggle.dataset.active = active;
+      [
+        [tabBio, panelBio, "bio"],
+        [tabTechnical, panelTechnical, "technical"],
+        [tabSoft, panelSoft, "soft"],
+      ].forEach(([tab, pnl, key]) => {
+        const on = key === active;
+        if (tab) {
+          tab.classList.toggle("is-active", on);
+          tab.setAttribute("aria-selected", String(on));
+        }
+        if (pnl) pnl.hidden = !on;
+      });
+      if (sheetTools) sheetTools.hidden = active !== "technical";
+      if (dossierTags) dossierTags.hidden = active === "soft";
+      const meta = TAB_META[active];
+      if (sheetCode) sheetCode.textContent = meta.code;
+      if (sheetTitle) {
+        sheetTitle.setAttribute("data-i18n", meta.titleKey);
+        sheetTitle.textContent = tr(meta.titleKey);
+      }
+    };
+
+    skillToggle.querySelectorAll(".skill-toggle-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const p = btn.getAttribute("data-panel");
+        if (p && TAB_META[p]) activateSkillTab(p);
+      });
+    });
+  }
+
+  /* 1:1 CreativeFiles Interactive Folder Archive */
+  const cfArchive = document.getElementById("cfArchive");
+  if (cfArchive) {
+    const cfTabs = cfArchive.querySelectorAll(".cf-af[data-cf-index]");
+    const cfStage = document.getElementById("cfStage");
+    const cfImg = document.getElementById("cfStageImg");
+    const cfImgBack = document.getElementById("cfStageImgBack");
+    const cfFlipScene = document.getElementById("cfFlipScene");
+    const cfFlipBadge = document.getElementById("cfFlipBadge");
+    const cfFlipLabel = document.getElementById("cfFlipLabel");
+    const cfCap = document.getElementById("cfStageCap");
+    const cfNum = document.getElementById("cfStageNum");
+    const cfTag = document.getElementById("cfStageTag");
+    const cfTitle = document.getElementById("cfStageTitle");
+    const cfDesc = document.getElementById("cfStageDesc");
+    const cfRole = document.getElementById("cfStageRole");
+    const cfStack = document.getElementById("cfStageStack");
+    const cfYear = document.getElementById("cfStageYear");
+    const cfActions = document.getElementById("cfStageActions");
+
+    const CF_PROJECTS = [
+      {
+        num: "Nº 01 / 04",
+        tagKey: "projects.kpi.tag",
+        titleKey: "projects.kpi.title",
+        descKey: "projects.kpi.desc",
+        roleKey: "projects.role.intern",
+        stack: "Next.js · FastAPI · PostgreSQL",
+        year: "2026",
+        img: "assets/images/project-kpi.svg",
+        cap: "FIG. 01 — PROJECT & KPI",
+        links: [{ href: "https://github.com/markeeai-dev/pm-new", labelKey: "projects.kpi.gh", ghost: false }],
+      },
+      {
+        num: "Nº 02 / 04",
+        tagKey: "projects.eventify.tag",
+        titleKey: "projects.eventify.title",
+        descKey: "projects.eventify.desc",
+        roleKey: "projects.role.lead",
+        stack: "React · Laravel · Blade",
+        year: "2026",
+        img: "assets/images/project-eventify.svg",
+        cap: "FIG. 02 — EVENTIFY PLATFORM",
+        links: [
+          { href: "https://github.com/tienlac8805/fe_event_management_system/tree/dev", labelKey: "projects.eventify.fe", ghost: false },
+          { href: "https://github.com/tienlac8805/be_event_management_system/tree/dev", labelKey: "projects.eventify.be", ghost: true },
+        ],
+      },
+      {
+        num: "Nº 03 / 04",
+        tagKey: "projects.foodhub.tag",
+        titleKey: "projects.foodhub.title",
+        descKey: "repo.desc.FoodHUB",
+        roleKey: "projects.role.fullstack",
+        stack: "Laravel 10 · Tailwind · MySQL",
+        year: "2025",
+        img: "assets/images/project-foodhub.jpg",
+        cap: "FIG. 03 — FOODHUB",
+        links: [{ href: "https://github.com/nhatle26/FoodHUB", labelKey: "projects.kpi.gh", ghost: false }],
+      },
+      {
+        num: "Nº 04 / 04",
+        tagKey: "projects.chess3d.tag",
+        titleKey: "projects.chess3d.title",
+        descKey: "projects.chess3d.desc",
+        roleKey: "projects.role.fullstack",
+        stack: "Next.js · Three.js · FastAPI",
+        year: "2026",
+        img: "assets/images/project-chess3d-3d.jpg",
+        imgBack: "assets/images/project-chess3d-2d.jpg",
+        cap: "FIG. 04 — CHESS3D-ENGINE (3D)",
+        capBack: "FIG. 04 — CHESS3D-ENGINE (2D)",
+        links: [
+          { href: "https://github.com/nhatle26/chess3d-engine", labelKey: "projects.kpi.gh", ghost: false },
+          { href: "https://chess3d-engine.vercel.app/", labelKey: "projects.chess3d.live", ghost: true },
+        ],
+      },
+    ];
+
+    let activeIndex = 0;
+    let isPhotoFlipped = false;
+    let flapTimer = null;
+
+    const updateFlipUi = (item) => {
+      const hasFlip = Boolean(item && item.imgBack);
+      if (cfFlipScene) {
+        cfFlipScene.classList.toggle("is-flippable", hasFlip);
+        cfFlipScene.classList.toggle("is-flipped", hasFlip && isPhotoFlipped);
+      }
+      if (cfFlipBadge) {
+        cfFlipBadge.hidden = !hasFlip;
+        cfFlipBadge.setAttribute("aria-pressed", String(hasFlip && isPhotoFlipped));
+      }
+      if (cfFlipLabel && hasFlip) {
+        const isVi = (document.documentElement.lang || "en").startsWith("vi");
+        cfFlipLabel.textContent = isPhotoFlipped
+          ? isVi
+            ? "2D · Bấm lật 3D"
+            : "2D · Click to flip 3D"
+          : isVi
+            ? "3D · Bấm lật 2D"
+            : "3D · Click to flip 2D";
+      }
+      if (cfCap && item) {
+        cfCap.textContent = hasFlip && isPhotoFlipped && item.capBack ? item.capBack : item.cap;
+      }
+    };
+
+    const renderCfProject = (idx, animate) => {
+      const item = CF_PROJECTS[idx];
+      if (!item) return;
+      activeIndex = idx;
+
+      isPhotoFlipped = false;
+
+      cfTabs.forEach((tab) => {
+        const isOn = Number(tab.dataset.cfIndex) === idx;
+        tab.classList.toggle("is-on", isOn);
+        tab.setAttribute("aria-selected", String(isOn));
+      });
+
+      const applyContent = () => {
+        if (cfImg) {
+          cfImg.src = item.img;
+          cfImg.alt = `${tr(item.titleKey)} preview`;
+        }
+        if (cfImgBack && item.imgBack) {
+          cfImgBack.src = item.imgBack;
+          cfImgBack.alt = `${tr(item.titleKey)} 2D preview`;
+        }
+        updateFlipUi(item);
+        if (cfNum) cfNum.textContent = item.num;
+        if (cfTag) {
+          cfTag.setAttribute("data-i18n", item.tagKey);
+          cfTag.textContent = tr(item.tagKey);
+        }
+        if (cfTitle) {
+          cfTitle.setAttribute("data-i18n", item.titleKey);
+          cfTitle.textContent = tr(item.titleKey);
+        }
+        if (cfDesc) {
+          cfDesc.setAttribute("data-i18n", item.descKey);
+          cfDesc.textContent = tr(item.descKey);
+        }
+        if (cfRole) {
+          cfRole.setAttribute("data-i18n", item.roleKey);
+          cfRole.textContent = tr(item.roleKey);
+        }
+        if (cfStack) cfStack.textContent = item.stack;
+        if (cfYear) cfYear.textContent = item.year;
+        if (cfActions) {
+          cfActions.innerHTML = item.links
+            .map(
+              (link) =>
+                `<a href="${escapeHtml(link.href)}" class="cf-stage-btn${link.ghost ? " cf-stage-btn--ghost" : ""}" target="_blank" rel="noopener noreferrer"><span data-i18n="${escapeHtml(link.labelKey)}">${escapeHtml(tr(link.labelKey))}</span> <span aria-hidden="true">→</span></a>`
+            )
+            .join("");
+        }
+      };
+
+      if (animate && cfStage) {
+        clearTimeout(flapTimer);
+        cfStage.classList.add("is-flipping");
+        flapTimer = setTimeout(() => {
+          applyContent();
+          cfStage.classList.remove("is-flipping");
+        }, 180);
+      } else {
+        applyContent();
+      }
+    };
+
+    renderCfProject(0, false);
+
+    cfTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const idx = Number(tab.dataset.cfIndex);
+        if (idx !== activeIndex) renderCfProject(idx, true);
+      });
+    });
+
+    if (cfFlipScene) {
+      cfFlipScene.addEventListener("click", () => {
+        const item = CF_PROJECTS[activeIndex];
+        if (!item || !item.imgBack) return;
+        isPhotoFlipped = !isPhotoFlipped;
+        updateFlipUi(item);
+      });
+    }
+
+    document.addEventListener("localechange", () => {
+      renderCfProject(activeIndex, false);
+    });
+  }
 
   /* Animated Stat Counters */
   document.querySelectorAll(".stat-num[data-count]").forEach((el) => {

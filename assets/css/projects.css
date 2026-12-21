@@ -1,391 +1,550 @@
-/* Projects — bento + GitHub */
-.projects-shell {
+/* 1:1 CreativeFiles Interactive Folder Archive */
+.cf-arc {
   display: grid;
-  grid-template-columns: minmax(240px, 300px) 1fr;
-  gap: clamp(1.25rem, 3vw, 2rem);
+  grid-template-columns: 5fr 7fr;
+  gap: clamp(1.25rem, 3vw, 3rem);
   align-items: start;
 }
 
-.github-profile-card {
-  position: sticky;
-  top: 72px;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border);
-  background: var(--bg-elevated);
-  box-shadow: var(--shadow);
+.cf-arc-left {
+  position: relative;
+}
+
+.cf-arc-stack {
+  position: relative;
+  height: calc(3 * 90px + 132px);
+  margin-top: 32px;
+}
+
+.cf-af {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--i) * 90px);
+  z-index: calc(var(--i) + 1);
+  height: 132px;
+  padding: 0.72rem 1.15rem;
+  border: none;
+  border-radius: 2px 12px 12px 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 0.28rem;
+  filter: brightness(0.92) saturate(0.88);
+  opacity: 0.84;
+  transform: translateX(0) scale(0.985);
+  box-shadow:
+    0 -6px 18px rgba(22, 32, 51, 0.14),
+    0 14px 28px rgba(22, 32, 51, 0.2);
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.25s ease,
+    opacity 0.25s ease,
+    box-shadow 0.3s ease;
+}
+
+.cf-af:hover {
+  filter: brightness(1) saturate(1);
+  opacity: 1;
+  transform: translateX(10px) scale(1);
+}
+
+.cf-af.is-on {
+  filter: brightness(1.03) saturate(1.06);
+  opacity: 1;
+  transform: translateX(26px) translateY(-4px) scale(1.015);
+  box-shadow:
+    -6px 0 0 var(--red),
+    0 0 0 2px rgba(255, 255, 255, 0.82),
+    0 24px 48px rgba(22, 32, 51, 0.34);
+}
+
+.cf-af--red.is-on {
+  box-shadow:
+    -6px 0 0 #162033,
+    0 0 0 2px rgba(255, 255, 255, 0.82),
+    0 24px 48px rgba(179, 38, 45, 0.38);
+}
+
+.cf-af.is-on .cf-af-tab::before {
+  content: "●";
+  font-size: 0.52rem;
+  color: #22c55e;
+  flex-shrink: 0;
+  text-shadow: 0 0 6px rgba(34, 197, 94, 0.7);
+}
+
+.cf-af:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+
+.cf-af-tab {
+  position: absolute;
+  top: -30px;
+  left: var(--tx, 0%);
+  width: 48%;
+  height: 31px;
+  padding: 0 14px;
+  border-radius: 10px 10px 0 0;
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 100%, 0 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.cf-af-tab-title {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
   overflow: hidden;
-  min-height: 200px;
+  text-overflow: ellipsis;
 }
 
-.github-profile-loading {
-  padding: 1.25rem;
+.cf-af-tab-year {
+  font-size: 0.64rem;
+  opacity: 0.78;
+  flex-shrink: 0;
+}
+
+.cf-af-strip {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.cf-af-summary {
+  font-size: 0.78rem;
+  font-weight: 600;
+  opacity: 0.92;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cf-af--red,
+.cf-af--red .cf-af-tab {
+  background: linear-gradient(165deg, #b82930 0%, #981e24 100%);
+  color: #f7efe4;
+}
+
+.cf-af--cream,
+.cf-af--cream .cf-af-tab {
+  background: linear-gradient(165deg, #f0ece3 0%, #e3ddd1 100%);
+  color: #162033;
+}
+
+.cf-af--kraft,
+.cf-af--kraft .cf-af-tab {
+  background: linear-gradient(165deg, #e0d7c7 0%, #cfc3ae 100%);
+  color: #162033;
+}
+
+.cf-af--navy,
+.cf-af--navy .cf-af-tab {
+  background: linear-gradient(165deg, #1f2d47 0%, #162033 100%);
+  color: #f7efe4;
+}
+
+/* Right-hand Kraft Stage */
+.cf-arc-stage {
+  position: relative;
+  border-radius: 6px;
+  background:
+    radial-gradient(circle at 75% 20%, rgba(255, 255, 255, 0.25), transparent 55%),
+    linear-gradient(155deg, #dcd3c2 0%, #cec1ab 100%);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(22, 32, 51, 0.2);
+  perspective: 1800px;
+}
+
+.cf-arc-spine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 20px;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.16), transparent);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.cf-arc-watermark {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  color: rgba(22, 32, 51, 0.48);
+  z-index: 2;
+}
+
+.cf-arc-flap {
+  position: absolute;
+  inset: 0;
+  background: #cfc3ae;
+  transform-origin: top center;
+  transform: rotateX(90deg);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 6;
+  transition:
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.22s ease;
+}
+
+.cf-arc-stage.is-flipping .cf-arc-flap {
+  transform: rotateX(0deg);
+  opacity: 0.96;
+}
+
+.cf-stage-content {
+  position: relative;
+  z-index: 3;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  padding-top: 0.75rem;
 }
 
-.github-skeleton {
+.cf-stage-photo {
+  position: relative;
+  width: min(100%, 440px);
+  margin: 0;
+  padding: 0.7rem 0.7rem 0.6rem;
+  background: #f8f5ef;
+  border-radius: 3px;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.22);
+  transform: rotate(-1.6deg);
+  z-index: 1;
+}
+
+.cf-stage-clip {
+  position: absolute;
+  top: -22px;
+  right: 28px;
+  width: 24px;
+  height: 52px;
+  z-index: 10;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.28));
+}
+
+/* 3D Flip Scene for 2D/3D Preview */
+.cf-flip-scene {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  perspective: 1200px;
+}
+
+.cf-flip-scene.is-flippable {
+  cursor: pointer;
+}
+
+.cf-flip-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cf-flip-scene.is-flipped .cf-flip-card {
+  transform: rotateY(180deg);
+}
+
+.cf-flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 2px;
+  overflow: hidden;
+  background: #0b101b;
+}
+
+.cf-flip-face--back {
+  transform: rotateY(180deg);
+}
+
+.cf-flip-face img {
   display: block;
-  height: 72px;
-  border-radius: 12px;
-  background: linear-gradient(
-    90deg,
-    var(--bg-muted) 0%,
-    var(--bg-elevated) 45%,
-    var(--bg-muted) 100%
-  );
-  background-size: 200% 100%;
-  animation: shimmer 1.2s ease-in-out infinite;
-}
-
-.github-skeleton--wide {
-  height: 14px;
-  width: 85%;
-}
-
-@keyframes shimmer {
-  0% {
-    background-position: 200% 0;
-  }
-  100% {
-    background-position: -200% 0;
-  }
-}
-
-.github-profile-inner {
-  padding: 1.25rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-}
-
-.github-profile-inner a {
-  text-decoration: none;
-  color: inherit;
-}
-
-.github-avatar {
-  width: 72px;
-  height: 72px;
-  border-radius: 14px;
-  border: 2px solid var(--border);
+  width: 100%;
+  height: 100%;
   object-fit: cover;
 }
 
-.github-login {
-  font-family: var(--font-mono);
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--text);
-}
-
-.github-bio {
-  font-size: 0.88rem;
-  color: var(--text-muted);
-  line-height: 1.45;
-}
-
-.github-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem 1rem;
-  font-size: 0.8rem;
-  font-family: var(--font-mono);
-  color: var(--text-muted);
-}
-
-.github-meta span i {
-  margin-right: 0.35rem;
-  color: var(--accent-bright);
-}
-
-.github-open {
+.cf-flip-badge {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  z-index: 5;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
-  margin-top: 0.25rem;
-  padding: 0.55rem 0.9rem;
-  border-radius: 10px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  background: var(--bg-muted);
-  border: 1px solid var(--border);
-  color: var(--text);
-  text-decoration: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.github-open:hover {
-  border-color: var(--accent-bright);
-  box-shadow: 0 4px 16px var(--glow);
-}
-
-.github-error {
-  padding: 1.25rem;
-  font-size: 0.9rem;
-  color: var(--text-muted);
-}
-
-.github-error a {
-  color: var(--accent-bright);
-  font-weight: 600;
-}
-
-.projects-bento {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-.featured-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-  gap: 1.5rem;
-}
-
-.featured-grid > .bento-card {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-}
-
-.featured-grid .bento-actions {
-  margin-top: auto;
-}
-
-.featured-grid .bento-actions .btn {
-  padding: 0.65rem 1.05rem;
-  font-size: 0.86rem;
-}
-
-.bento-card {
-  position: relative;
-  padding: clamp(1.35rem, 3vw, 2rem);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border);
-  background: var(--bg-elevated);
-  box-shadow: var(--shadow);
-  overflow: hidden;
-}
-
-.bento-card--spotlight {
-  background: linear-gradient(155deg, var(--bg-elevated) 0%, var(--bg-muted) 100%);
-}
-
-.bento-card-glow {
-  position: absolute;
-  width: 280px;
-  height: 280px;
-  top: -120px;
-  right: -80px;
-  background: radial-gradient(circle, var(--glow) 0%, transparent 70%);
-  pointer-events: none;
-  opacity: 0.9;
-}
-
-.bento-card-head {
-  position: relative;
-  z-index: 1;
-  margin-bottom: 0.75rem;
-}
-
-.bento-card--spotlight h3 {
-  font-size: clamp(1.2rem, 2.5vw, 1.45rem);
+  gap: 0.4rem;
+  padding: 0.36rem 0.75rem;
+  border: 1px solid rgba(247, 239, 228, 0.32);
+  border-radius: 999px;
+  background: rgba(22, 32, 51, 0.88);
+  backdrop-filter: blur(6px);
+  color: #f7efe4;
+  font-size: 0.66rem;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+  transition: transform 0.2s ease, background 0.2s ease;
 }
 
-.bento-tag {
+.cf-flip-badge[hidden] {
+  display: none;
+}
+
+.cf-flip-scene.is-flippable:hover .cf-flip-badge,
+.cf-flip-badge:hover {
+  background: #b3262d;
+  transform: translateY(-2px);
+}
+
+.cf-flip-icon {
   display: inline-block;
-  font-size: 0.72rem;
-  padding: 0.25rem 0.55rem;
-  border-radius: 6px;
-  background: var(--bg-muted);
-  border: 1px solid var(--border);
-  color: var(--accent-bright);
-  margin-bottom: 0.5rem;
+  font-size: 0.85rem;
+  transition: transform 0.4s ease;
 }
 
-.bento-card--spotlight p {
-  position: relative;
-  z-index: 1;
-  color: var(--text-muted);
-  font-size: 0.95rem;
-  max-width: 42rem;
-  margin-bottom: 1.25rem;
+.cf-flip-scene.is-flipped .cf-flip-icon {
+  transform: rotate(-180deg);
 }
 
-.bento-actions {
+.cf-stage-cap {
+  margin-top: 0.55rem;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #475569;
+}
+
+.cf-stage-stamp {
+  position: absolute;
+  top: 44px;
+  right: 18px;
+  padding: 0.26rem 0.68rem;
+  border: 2px solid #b3262d;
+  border-radius: 4px;
+  background: rgba(244, 239, 230, 0.9);
+  color: #b3262d;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  transform: rotate(-8deg);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.cf-stage-card {
   position: relative;
-  z-index: 1;
+  z-index: 3;
+  align-self: flex-end;
+  width: min(100%, 390px);
+  margin-top: -3.25rem;
+  padding: 1.35rem 1.45rem;
+  border-radius: 4px;
+  background: #f4efe6;
+  color: #162033;
+  box-shadow: 0 22px 46px rgba(0, 0, 0, 0.26);
+  transform: rotate(0.8deg);
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: 0.75rem;
 }
 
-.bento-repos-header {
-  padding-left: 0.15rem;
-}
-
-.bento-repos-title {
-  font-size: 1.05rem;
-  font-weight: 700;
+.cf-stage-card-head {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-}
-
-.bento-repos-sub {
-  font-size: 0.88rem;
-  color: var(--text-muted);
-  margin-top: 0.35rem;
-}
-
-.bento-repo-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
-}
-
-.bento-repo-grid--pinned {
-  margin-bottom: 0.25rem;
-}
-
-@media (min-width: 1000px) {
-  .bento-repo-grid--pinned {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 900px) {
-  .bento-repo-grid:not(.bento-repo-grid--pinned) {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-.repo-card {
-  display: flex;
-  flex-direction: column;
-  min-height: 100%;
-  padding: 1.1rem;
-  border-radius: 14px;
-  border: 1px solid var(--border);
-  background: var(--bg-elevated);
-  text-decoration: none;
-  color: inherit;
-  position: relative;
-  transition:
-    transform 0.28s var(--section-enter),
-    border-color 0.25s ease,
-    box-shadow 0.25s ease;
-}
-
-.repo-card--pinned {
-  border-color: rgba(59, 130, 246, 0.28);
-  background: linear-gradient(165deg, var(--bg-elevated) 0%, var(--bg-muted) 100%);
-}
-
-.repo-card-badge {
-  align-self: flex-start;
-  font-size: 0.65rem;
-  font-weight: 600;
+  justify-content: space-between;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid rgba(179, 38, 45, 0.35);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  padding: 0.2rem 0.45rem;
-  border-radius: 6px;
-  background: var(--bg-muted);
-  border: 1px solid var(--border);
-  color: var(--accent-bright);
-  margin-bottom: 0.5rem;
+  color: #64748b;
 }
 
-.repo-card:hover {
-  transform: translateY(-5px);
-  border-color: rgba(255, 122, 26, 0.45);
-  box-shadow: var(--shadow), 0 16px 40px var(--glow);
+.cf-stage-title {
+  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #162033;
+  line-height: 1.15;
 }
 
-.repo-card-name {
-  font-family: var(--font-mono);
+.cf-stage-desc {
   font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--text);
-  margin-bottom: 0.45rem;
-  word-break: break-word;
+  line-height: 1.58;
+  color: #334155;
 }
 
-.repo-card-desc {
-  font-size: 0.82rem;
-  color: var(--text-muted);
-  line-height: 1.45;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  margin-bottom: 0.75rem;
+.cf-stage-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  padding-top: 0.7rem;
+  border-top: 1px dashed rgba(22, 32, 51, 0.2);
 }
 
-.repo-lang-row {
-  margin-top: auto;
-  font-size: 0.7rem;
-  line-height: 1.45;
-  margin-bottom: 0.65rem;
-  color: var(--text-muted);
+.cf-meta-k {
+  display: block;
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #64748b;
+  margin-bottom: 0.15rem;
 }
 
-.repo-lang-key {
-  opacity: 0.85;
-  margin-right: 0.35rem;
+.cf-meta-v {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #162033;
+  line-height: 1.3;
 }
 
-.repo-lang-val {
-  word-break: break-word;
-}
-
-.repo-card-meta {
+.cf-stage-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1rem;
-  font-size: 0.72rem;
-  font-family: var(--font-mono);
-  color: var(--text-muted);
+  gap: 0.55rem;
+  padding-top: 0.25rem;
 }
 
-.repos-status {
-  grid-column: 1 / -1;
-  text-align: center;
-  padding: 2rem 1rem;
-  color: var(--text-muted);
-  font-size: 0.95rem;
-}
-
-.repos-error {
-  grid-column: 1 / -1;
-  padding: 1.5rem;
-  border-radius: 14px;
-  border: 1px dashed var(--border);
-  background: var(--bg-muted);
-  font-size: 0.9rem;
-  color: var(--text-muted);
-}
-
-.repos-error a {
-  color: var(--accent-bright);
+.cf-stage-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1.05rem;
+  border-radius: 999px;
+  background: #162033;
+  color: #f7efe4;
+  font-size: 0.8rem;
   font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s ease, background 0.2s ease;
 }
 
-@media (max-width: 900px) {
-  .projects-shell {
+.cf-stage-btn:hover {
+  transform: translateY(-2px);
+  background: #b3262d;
+}
+
+.cf-stage-btn--ghost {
+  background: transparent;
+  color: #162033;
+  border: 1px solid rgba(22, 32, 51, 0.28);
+}
+
+.cf-stage-btn--ghost:hover {
+  background: rgba(22, 32, 51, 0.08);
+}
+
+@media (max-width: 860px) {
+  .cf-arc {
     grid-template-columns: 1fr;
+    gap: 1rem;
   }
 
-  .github-profile-card {
+  .cf-arc-left {
+    position: sticky;
+    top: 66px;
+    z-index: 20;
+    background: var(--bg);
+    padding: 0.45rem 0;
+  }
+
+  .cf-arc-stack {
+    height: auto;
+    margin-top: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .cf-af {
+    position: relative;
+    top: auto;
+    z-index: auto;
+    height: auto;
+    padding: 0.6rem 0.8rem;
+    border-radius: 8px;
+    opacity: 0.72;
+    transform: none;
+    box-shadow: 0 6px 14px rgba(22, 32, 51, 0.12);
+  }
+
+  .cf-af:hover {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+
+  .cf-af.is-on {
+    opacity: 1;
+    transform: translateY(-3px);
+    box-shadow:
+      0 0 0 2.5px var(--red),
+      0 10px 22px rgba(22, 32, 51, 0.24);
+  }
+
+  .cf-af--red.is-on {
+    box-shadow:
+      0 0 0 2.5px #162033,
+      0 10px 22px rgba(179, 38, 45, 0.3);
+  }
+
+  .cf-af-tab {
     position: static;
+    width: 100%;
+    height: auto;
+    padding: 0;
+    clip-path: none;
+    border-radius: 0;
+    background: transparent !important;
   }
 
-  .bento-repo-grid {
-    grid-template-columns: 1fr;
+  .cf-af-strip,
+  .cf-af-summary {
+    display: none;
+  }
+
+  .cf-stage-photo {
+    width: 100%;
+    transform: none;
+  }
+
+  .cf-stage-card {
+    align-self: stretch;
+    width: 100%;
+    margin-top: -1.25rem;
+    transform: none;
   }
 }
 
+@media (max-width: 640px) {
+  .cf-stage-stamp {
+    display: none;
+  }
+
+  .cf-stage-meta {
+    grid-template-columns: 1fr;
+  }
+}
